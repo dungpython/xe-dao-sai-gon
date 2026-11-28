@@ -1,3 +1,7 @@
+# Biến môi trường / khoá bí mật (không bao giờ đưa lên)
+.env
+.env.*
+
 # Cấu hình cá nhân của Claude Code / editor
 .claude/
 .vscode/
