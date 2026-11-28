@@ -3,7 +3,8 @@
 Website cho thuê xe máy du lịch tại TP.HCM – đặt xe online, giao xe tận nơi, tự tra cứu/đổi ngày/huỷ đơn.
 Đồ án cuối khoá **Vibe Coding Thực Chiến** (thương hiệu hư cấu, phục vụ học tập).
 
-- 🌐 Website: [https://dungpython.github.io/xe-dao-sai-gon/](https://dungpython.github.io/xe-dao-sai-gon/)
+- 🌐 Website (GitHub Pages): [https://dungpython.github.io/xe-dao-sai-gon/](https://dungpython.github.io/xe-dao-sai-gon/)
+- ☁️ Website (Cloudflare Pages): [https://xe-dao-sai-gon.pages.dev/](https://xe-dao-sai-gon.pages.dev/)
 - 💻 Source code: [https://github.com/dungpython/xe-dao-sai-gon](https://github.com/dungpython/xe-dao-sai-gon)
 - 📄 Báo cáo: [BaiLam_VuTienDung](./BaiLam_VuTienDung.docx)
 
@@ -21,7 +22,7 @@ Thao tác database: **INSERT** (đặt xe) · **UPDATE** (đổi ngày) · **DEL
 
 ## Công nghệ
 
-HTML5 · CSS3 · JavaScript thuần · Supabase (PostgreSQL + RLS + RPC) · GitHub Pages. Code được tạo bằng **Claude Code** theo phương pháp Vibe Coding.
+HTML5 · CSS3 · JavaScript thuần · Supabase (PostgreSQL + RLS + RPC) · GitHub Pages · Cloudflare Pages. Code được tạo bằng **Claude Code** theo phương pháp Vibe Coding.
 
 ## Cài đặt & chạy
 
