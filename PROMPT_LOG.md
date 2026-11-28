@@ -264,6 +264,15 @@ _(Trước đó tôi chạy thêm `database/payment_update_v2.sql`: `payment_met
 - Test: 29 câu mẫu (có dấu, không dấu, có dấu câu) – VD "khong co bang lai" → VinFast Evo200 + link; "gia xe ga" → 4 xe tay ga + link; "vision gia bao nhieu" → Honda Vision; "giao xe san bay bao nhieu" → bảng phí giao; "abc xyz con meo" → câu mặc định + hotline/Zalo. Gõ phím thật + Enter, bấm chip gợi ý, hiệu ứng "đang trả lời" + khoá nút gửi, lịch sử còn khi chuyển trang, Esc đóng; mobile 375px: 3 nút nổi không chồng nhau, không đè thanh tổng tiền / nút "Xác nhận đặt xe", khung chat gần toàn màn hình; bấm link xe trong chat sang đúng trang; Console sạch ở cả 5 trang.
 - Lỗi khi test & cách sửa: "doi ngay thue the nao" bị hiểu thành "cách đặt xe" (cụm "thue the nao" 3 từ thắng "doi ngay" 2 từ) → thêm cụm "doi ngay thue" và xếp ý định đổi/huỷ lên trước đặt xe (hoà điểm thì ý định đứng trước thắng).
 
+### Prompt 28 – Cập nhật báo cáo và README (Claude)
+**Công cụ:** Claude (claude.ai, Project "project thi")
+> cập nhật lại file bài làm word và readme.md
+
+**Kết quả:**
+- Báo cáo `BaiLam_VuTienDung.docx` (và bản xuất `BaiLam_VuTienDung.pdf`) thêm mục **Thanh toán mô phỏng**, mục **Chatbot**, ảnh chụp giao diện mới, và thứ tự prompt 23–28.
+- `README.md` thêm link báo cáo PDF (kèm bản Word), mục **Kiểm tra nhanh** (6 bước cho giảng viên: đặt xe → giả lập thanh toán → đổi ngày → huỷ → chatbot → Maps / YouTube), ghi chú bảo mật (thông tin liên hệ & tài khoản ngân hàng là demo, không lưu thẻ, repo chỉ có publishable key) và cách admin xác nhận `payment_status` trong Table Editor.
+- Đưa lên GitHub bằng Claude Code: file PDF tải về có tên `BaiLam_VuTienDung (1).pdf` không khớp link trong README → đổi tên thành `BaiLam_VuTienDung.pdf`; quét README, Word, PDF không có key bí mật; commit "Cập nhật báo cáo (PDF + Word) và README" và push.
+
 ---
 
 ## Tổng kết

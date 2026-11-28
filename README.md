@@ -6,7 +6,7 @@ Website cho thuê xe máy du lịch tại TP.HCM – đặt xe online, giao xe t
 - 🌐 Website (GitHub Pages): [https://dungpython.github.io/xe-dao-sai-gon/](https://dungpython.github.io/xe-dao-sai-gon/)
 - ☁️ Website (Cloudflare Pages): [https://xe-dao-sai-gon.pages.dev/](https://xe-dao-sai-gon.pages.dev/)
 - 💻 Source code: [https://github.com/dungpython/xe-dao-sai-gon](https://github.com/dungpython/xe-dao-sai-gon)
-- 📄 Báo cáo: [BaiLam_VuTienDung](./BaiLam_VuTienDung.docx)
+- 📄 Báo cáo: [BaiLam_VuTienDung.pdf](./BaiLam_VuTienDung.pdf) (bản Word: [BaiLam_VuTienDung.docx](./BaiLam_VuTienDung.docx))
 
 ## Tính năng
 
@@ -23,6 +23,15 @@ Thao tác database: **INSERT** (đặt xe) · **UPDATE** (đổi ngày, giả l�
 
 **Thanh toán là mô phỏng** phục vụ đồ án: tiền mặt · chuyển khoản mã VietQR tới tài khoản demo · ví MoMo / ZaloPay / thẻ (demo) – không kết nối cổng thanh toán thật, không trừ tiền thật.
 
+## Kiểm tra nhanh (dành cho giảng viên)
+
+1. **Trang chủ** → chọn ngày, loại xe → **Tìm xe** → bấm **Đặt xe** trên 1 thẻ xe.
+2. Điền họ tên, SĐT (10 số, bắt đầu bằng 0), chọn phương thức thanh toán → **Xác nhận đặt xe** → nhận **mã đơn** (INSERT).
+3. Chọn **Ví MoMo / ZaloPay / Thẻ (demo)** → **Thanh toán ngay** → **Giả lập thanh toán thành công** → đơn chuyển "Đã thanh toán" (UPDATE).
+4. Đặt thêm 1 đơn **tiền mặt** → menu **Đơn thuê** → **Đổi ngày** (UPDATE) → **Huỷ đơn** (DELETE).
+5. Bấm nút 💬 góc phải dưới → hỏi "bảng giá", "khong co bang lai", "giao xe san bay".
+6. Trang **Về chúng tôi**: Google Maps · Trang chủ: video YouTube.
+
 ## Công nghệ
 
 HTML5 · CSS3 · JavaScript thuần · Supabase (PostgreSQL + RLS + RPC) · GitHub Pages · Cloudflare Pages. Code được tạo bằng **Claude Code** theo phương pháp Vibe Coding.
@@ -35,7 +44,7 @@ HTML5 · CSS3 · JavaScript thuần · Supabase (PostgreSQL + RLS + RPC) · GitH
 
 ## Quản trị
 
-Chủ tiệm dùng **Supabase Table Editor**: thêm/sửa/ẩn xe trong bảng `motorbikes`, xem đơn và đổi `status` thành `confirmed` trong bảng `bookings`.
+Chủ tiệm dùng **Supabase Table Editor**: thêm/sửa/ẩn xe trong bảng `motorbikes`; trong bảng `bookings` xem đơn, đổi `status` thành `confirmed` để xác nhận đơn, và đổi `payment_status` thành `paid` khi đã nhận chuyển khoản.
 
 ## Các file .md
 
@@ -46,8 +55,8 @@ Chủ tiệm dùng **Supabase Table Editor**: thêm/sửa/ẩn xe trong bảng `
 | `DATA.md` | Cấu trúc database, bảo mật RLS, hợp đồng các hàm RPC, dữ liệu mẫu |
 | `CLAUDE.md` | Quy tắc & tiến độ để Claude Code làm đúng hướng qua nhiều phiên |
 | `PROMPT_LOG.md` | Nhật ký các prompt theo thứ tự và kết quả (dùng cho báo cáo) |
-| `README.md` | Giới thiệu, cách cài đặt, chạy và quản trị |
+| `README.md` | Giới thiệu, hướng dẫn kiểm tra nhanh, cách cài đặt, chạy và quản trị |
 
 ## Ghi chú
 
-Địa chỉ, số điện thoại, email trên website là thông tin demo. Không có thanh toán online thật.
+Địa chỉ, số điện thoại, email và tài khoản ngân hàng trên website là thông tin demo. Thanh toán chỉ là mô phỏng: không kết nối cổng thanh toán thật, không trừ tiền thật, không lưu thông tin thẻ. Repo chỉ chứa Supabase **publishable key** (được phép công khai), không có mật khẩu database hay secret key.
