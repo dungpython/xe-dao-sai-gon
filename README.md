@@ -1,0 +1,48 @@
+# 🛵 Xe Dạo Sài Gòn
+
+Website cho thuê xe máy du lịch tại TP.HCM – đặt xe online, giao xe tận nơi, tự tra cứu/đổi ngày/huỷ đơn.
+Đồ án cuối khoá **Vibe Coding Thực Chiến** (thương hiệu hư cấu, phục vụ học tập).
+
+- 🌐 Website: `https://<username>.github.io/<repo>/`  ← cập nhật sau khi deploy
+- 💻 Source code: `https://github.com/<username>/<repo>`
+
+## Tính năng
+
+| Trang | Chức năng |
+|---|---|
+| Trang chủ | Hero + form tìm xe nhanh, thống kê, xe nổi bật có tab lọc, bảng giá, phí giao xe & ưu đãi, video YouTube, đánh giá, FAQ |
+| Về chúng tôi | Câu chuyện, cam kết, thủ tục & chính sách, Google Maps |
+| Danh sách xe | Lọc theo loại/hãng/không cần bằng, tìm theo tên, sắp xếp theo giá |
+| Chi tiết xe | Thông số, giá, **đặt xe** với tính tiền tức thì → nhận mã đơn |
+| Đơn thuê | **Tra cứu** bằng SĐT + mã đơn, **đổi ngày**, **huỷ đơn** |
+
+Thao tác database: **INSERT** (đặt xe) · **UPDATE** (đổi ngày) · **DELETE** (huỷ đơn) · SELECT (xem xe, tra cứu đơn).
+
+## Công nghệ
+
+HTML5 · CSS3 · JavaScript thuần · Supabase (PostgreSQL + RLS + RPC) · GitHub Pages. Code được tạo bằng **Claude Code** theo phương pháp Vibe Coding.
+
+## Cài đặt & chạy
+
+1. **Supabase**: tạo project (region Singapore) → SQL Editor → dán `database/supabase_schema.sql` → Run → kiểm tra Table Editor có 12 xe.
+2. Lấy **Project URL** và **Publishable key** (Project Settings → API) → điền vào `js/config.js`.
+3. Mở thư mục bằng VS Code → chuột phải `index.html` → **Open with Live Server**.
+
+## Quản trị
+
+Chủ tiệm dùng **Supabase Table Editor**: thêm/sửa/ẩn xe trong bảng `motorbikes`, xem đơn và đổi `status` thành `confirmed` trong bảng `bookings`.
+
+## Các file .md
+
+| File | Tác dụng |
+|---|---|
+| `PRD.md` | Yêu cầu sản phẩm: làm gì, cho ai, chức năng, quy tắc tính tiền, tiêu chí thành công, thứ tự module |
+| `DESIGN.md` | Thiết kế giao diện: màu, font, component, bố cục từng trang, responsive |
+| `DATA.md` | Cấu trúc database, bảo mật RLS, hợp đồng các hàm RPC, dữ liệu mẫu |
+| `CLAUDE.md` | Quy tắc & tiến độ để Claude Code làm đúng hướng qua nhiều phiên |
+| `PROMPT_LOG.md` | Nhật ký các prompt theo thứ tự và kết quả (dùng cho báo cáo) |
+| `README.md` | Giới thiệu, cách cài đặt, chạy và quản trị |
+
+## Ghi chú
+
+Địa chỉ, số điện thoại, email trên website là thông tin demo. Không có thanh toán online thật.

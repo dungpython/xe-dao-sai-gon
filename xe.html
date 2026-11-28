@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuê xe – Danh sách xe máy | Xe Dạo Sài Gòn</title>
+  <meta name="description" content="Danh sách xe máy cho thuê tại TP.HCM: lọc theo loại xe, hãng, xe không cần bằng lái, sắp xếp theo giá. Đặt xe online nhanh chóng.">
+  <link rel="icon" type="image/png" href="./images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="bikes">
+  <div id="layout-header"></div>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <h1>Thuê xe máy</h1>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Trang chủ</a><span class="sep">/</span><span aria-current="page">Thuê xe</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="placeholder-box">
+          <p>Bộ lọc và lưới thẻ xe tải từ Supabase sẽ làm ở module M1.</p>
+          <p class="text-small">Xem thử trang chi tiết:</p>
+          <a class="btn btn--outline" href="./xe-chi-tiet.html?slug=honda-vision">Honda Vision</a>
+          <a class="btn btn--primary" href="./xe-chi-tiet.html?slug=honda-vision#dat-xe">Đặt xe</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/bikes.js"></script>
+</body>
+</html>

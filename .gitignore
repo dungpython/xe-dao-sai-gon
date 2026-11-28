@@ -1,0 +1,11 @@
+# Cấu hình cá nhân của Claude Code / editor
+.claude/
+.vscode/
+
+# Đề thi (không đưa lên repo public)
+Bài kiểm tra cuối khóa.pdf
+
+# Hệ điều hành
+Thumbs.db
+Desktop.ini
+.DS_Store
