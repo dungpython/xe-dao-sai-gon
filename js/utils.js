@@ -146,22 +146,23 @@ const storage = {
   }
 };
 
-/** Danh sách đơn đã đặt trên máy: [{ code, phone }] */
-function getMyBookings() {
+/* Đơn đã đặt trên máy này (localStorage `xds_my_bookings`): [{ code, phone }]
+   Lưu ý: KHÔNG đặt tên getMyBookings – tên đó là hàm gọi RPC trong api.js. */
+function getSavedBookings() {
   const list = storage.get(STORAGE_KEY_BOOKINGS, []);
   return Array.isArray(list) ? list.filter((b) => b && b.code && b.phone) : [];
 }
 
-function addMyBooking(code, phone) {
+function saveBooking(code, phone) {
   const c = String(code).toUpperCase();
-  const list = getMyBookings().filter((b) => b.code.toUpperCase() !== c);
+  const list = getSavedBookings().filter((b) => b.code.toUpperCase() !== c);
   list.unshift({ code: c, phone: String(phone) });
   storage.set(STORAGE_KEY_BOOKINGS, list);
 }
 
-function removeMyBooking(code) {
+function removeSavedBooking(code) {
   const c = String(code).toUpperCase();
-  storage.set(STORAGE_KEY_BOOKINGS, getMyBookings().filter((b) => b.code.toUpperCase() !== c));
+  storage.set(STORAGE_KEY_BOOKINGS, getSavedBookings().filter((b) => b.code.toUpperCase() !== c));
 }
 
 /* ---------- Toast ---------- */

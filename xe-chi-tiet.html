@@ -15,28 +15,145 @@
   <div id="layout-header"></div>
 
   <main id="main">
-    <section class="page-banner">
+    <!-- Breadcrumb -->
+    <div class="detail-crumbs">
       <div class="container">
-        <h1 id="bike-title">Chi tiết xe</h1>
-        <nav class="breadcrumb" aria-label="Breadcrumb">
+        <nav class="breadcrumb breadcrumb--dark" aria-label="Breadcrumb">
           <a href="./index.html">Trang chủ</a><span class="sep">/</span>
           <a href="./xe.html">Thuê xe</a><span class="sep">/</span>
-          <span aria-current="page" id="bike-crumb">Chi tiết xe</span>
+          <span aria-current="page" id="crumb-name">Chi tiết xe</span>
         </nav>
+      </div>
+    </div>
+
+    <section class="section detail-section">
+      <div class="container">
+        <!-- Trạng thái: không tìm thấy / lỗi -->
+        <div id="detail-state" hidden></div>
+
+        <div class="detail-layout" id="detail-layout">
+          <div class="detail-main">
+            <div class="detail-top">
+              <div class="detail-media" id="detail-media">
+                <div class="skeleton detail-media__skeleton" aria-hidden="true"></div>
+              </div>
+              <div class="detail-info" id="detail-info" aria-busy="true">
+                <div class="skeleton" style="height:28px;width:70%;margin-bottom:16px"></div>
+                <div class="skeleton" style="height:22px;width:40%;margin-bottom:24px"></div>
+                <div class="skeleton" style="height:14px;margin-bottom:10px"></div>
+                <div class="skeleton" style="height:14px;margin-bottom:10px"></div>
+                <div class="skeleton" style="height:14px;width:60%"></div>
+              </div>
+            </div>
+
+            <div class="card detail-policy">
+              <h2 class="detail-policy__title">Thủ tục &amp; chính sách</h2>
+              <ul class="check-list">
+                <li><strong>Giấy tờ:</strong> CCCD (khách Việt Nam) hoặc hộ chiếu (khách nước ngoài), hoặc đặt cọc tiền mặt.</li>
+                <li><strong>Thanh toán:</strong> trả tiền khi nhận xe, tiền mặt hoặc chuyển khoản. Không cần trả trước.</li>
+                <li><strong>Đổi ngày / huỷ đơn:</strong> miễn phí trước ngày nhận xe, tự làm tại trang <a href="./don-thue.html">Đơn thuê</a>.</li>
+                <li><strong>Trả trễ:</strong> dưới 2 giờ miễn phí, 2–6 giờ tính nửa ngày, trên 6 giờ tính 1 ngày.</li>
+                <li><strong>An toàn:</strong> chở tối đa 2 người lớn, luôn đội mũ bảo hiểm khi lái.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Form đặt xe -->
+          <aside class="detail-aside">
+            <form class="card booking-card" id="dat-xe" novalidate aria-labelledby="booking-title">
+              <h2 class="booking-card__title" id="booking-title">Đặt xe</h2>
+              <p class="booking-card__unit"><span class="price" id="bk-unit">—</span><small>/ngày</small></p>
+
+              <fieldset class="booking-fieldset" id="bk-fieldset" disabled>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="bk-pickup">Ngày nhận<span class="req">*</span></label>
+                    <input type="date" id="bk-pickup" name="pickup" class="form-control" required>
+                    <span class="form-error" id="bk-pickup-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="bk-return">Ngày trả<span class="req">*</span></label>
+                    <input type="date" id="bk-return" name="return" class="form-control" required>
+                    <span class="form-error" id="bk-return-error"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bk-qty">Số xe<span class="req">*</span></label>
+                  <div class="stepper">
+                    <button type="button" class="stepper__btn" data-step="-1" aria-label="Giảm số xe">−</button>
+                    <input type="number" id="bk-qty" name="quantity" class="form-control stepper__input" value="1" min="1" max="5" step="1" inputmode="numeric" required>
+                    <button type="button" class="stepper__btn" data-step="1" aria-label="Tăng số xe">+</button>
+                    <span class="stepper__hint">Tối đa 5 xe</span>
+                  </div>
+                  <span class="form-error" id="bk-qty-error"></span>
+                </div>
+
+                <fieldset class="form-group delivery-group">
+                  <legend class="form-label">Hình thức nhận xe<span class="req">*</span></legend>
+                  <div class="delivery-options" id="bk-delivery"></div>
+                </fieldset>
+
+                <div class="form-group" id="bk-address-group" hidden>
+                  <label class="form-label" for="bk-address">Địa chỉ giao xe<span class="req">*</span></label>
+                  <input type="text" id="bk-address" name="address" class="form-control" maxlength="200" autocomplete="street-address" placeholder="Số nhà, tên đường, phường / khách sạn">
+                  <span class="form-error" id="bk-address-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bk-name">Họ tên<span class="req">*</span></label>
+                  <input type="text" id="bk-name" name="name" class="form-control" maxlength="100" autocomplete="name" placeholder="Nguyễn Văn A">
+                  <span class="form-error" id="bk-name-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bk-phone">Số điện thoại<span class="req">*</span></label>
+                  <input type="tel" id="bk-phone" name="phone" class="form-control" maxlength="14" autocomplete="tel" inputmode="tel" placeholder="0901234567">
+                  <span class="form-error" id="bk-phone-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bk-email">Email <span class="text-muted">(không bắt buộc)</span></label>
+                  <input type="email" id="bk-email" name="email" class="form-control" maxlength="120" autocomplete="email" placeholder="ban@email.com">
+                  <span class="form-error" id="bk-email-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bk-note">Ghi chú</label>
+                  <textarea id="bk-note" name="note" class="form-control" maxlength="500" rows="2" placeholder="VD: giao lúc 8h sáng, cần thêm mũ trẻ em…"></textarea>
+                </div>
+
+                <!-- Ô tính tiền -->
+                <div class="price-box" id="price-box" aria-live="polite"></div>
+
+                <button type="submit" class="btn btn--primary btn--block btn--lg" id="bk-submit">Xác nhận đặt xe</button>
+                <p class="booking-card__note">Chưa cần thanh toán – bạn trả tiền khi nhận xe. Số tiền trên là tạm tính, hệ thống sẽ xác nhận lại khi lưu đơn.</p>
+              </fieldset>
+            </form>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- Xe cùng loại -->
+    <section class="section section--soft" id="related-section" hidden aria-labelledby="related-title">
       <div class="container">
-        <div class="placeholder-box">
-          <p>Thông tin xe và form đặt xe sẽ làm ở module M3.</p>
-          <p class="text-small">Slug hiện tại: <strong id="slug-preview">–</strong></p>
-          <a class="btn btn--outline" href="./xe.html">← Quay lại danh sách xe</a>
+        <div class="section-head">
+          <h2 id="related-title">Xe cùng loại</h2>
         </div>
-        <div id="dat-xe"></div>
+        <div class="bike-grid" id="related-grid"></div>
       </div>
     </section>
   </main>
+
+  <!-- Thanh đặt xe dính đáy (mobile/tablet) -->
+  <div class="mobile-book-bar" id="mobile-book-bar" hidden>
+    <div class="mobile-book-bar__total">
+      <span>Tổng tạm tính</span>
+      <strong id="mbar-total">—</strong>
+    </div>
+    <a class="btn btn--primary" href="#dat-xe">Đặt xe</a>
+  </div>
 
   <div id="layout-footer"></div>
 

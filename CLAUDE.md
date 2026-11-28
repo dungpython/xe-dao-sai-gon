@@ -54,7 +54,7 @@ Claude Code tự đọc file này mỗi phiên. Luôn đọc thêm `PRD.md`, `DE
 - [x] M0 Khung project + layout dùng chung (28/11/2026 – layout render vào `#layout-header` / `#layout-footer`; trang chi tiết thêm class `has-sticky-cta` vào body để nút nổi không che nút đặt xe trên mobile)
 - [x] M1 Kết nối Supabase + Danh sách xe & bộ lọc (28/11/2026 – thẻ xe dùng chung `renderBikeCard()` trong utils.js; client Supabase tên `db` vì CDN chiếm tên `supabase`; còn thiếu 12 ảnh `images/xe/<slug>.jpg` → Console báo 404 tới khi bổ sung)
 - [x] M2 Trang chủ (28/11/2026 – 10 section theo DESIGN 6.1; 1 lần `getBikes()` dùng chung cho Xe nổi bật, Bảng giá, Thống kê; video lấy `CONFIG.YOUTUBE_VIDEO_ID`; đánh giá là dữ liệu tĩnh trong home.js; FAQ để HTML tĩnh cho SEO)
-- [ ] M3 Chi tiết xe + Đặt xe (INSERT)
+- [x] M3 Chi tiết xe + Đặt xe (INSERT) (28/11/2026 – hàm localStorage đổi tên thành `getSavedBookings` / `saveBooking` / `removeSavedBooking` vì `getMyBookings` là RPC trong api.js; CSS có `[hidden]{display:none!important}`; mobile có thanh tổng tiền dính đáy, ẩn nút nổi khi form hiện)
 - [ ] M4 Đơn thuê: tra cứu, đổi ngày (UPDATE), huỷ (DELETE)
 - [ ] M5 Về chúng tôi + Google Maps + YouTube
 - [ ] M6 Kiểm thử UX & sửa lỗi

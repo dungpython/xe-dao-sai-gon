@@ -274,7 +274,7 @@
       <iframe src="https://www.youtube.com/embed/${id}?rel=0"
         title="Video giới thiệu Sài Gòn trên hai bánh"
         loading="lazy"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen></iframe>`;
   }
