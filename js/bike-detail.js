@@ -57,7 +57,7 @@
   const getQty = () => Number(els.qty.value);
   const getPayment = () => {
     const checked = els.payment.querySelector('input[name="payment"]:checked');
-    return checked && checked.value === 'transfer' ? 'transfer' : 'cash';
+    return paymentMethodOf(checked && checked.value);
   };
 
   function setFieldError(input, message) {
@@ -293,6 +293,7 @@
     els.payment.innerHTML = Object.entries(PAYMENT_METHODS).map(([value, opt], i) => `
       <label class="delivery-option">
         <input type="radio" name="payment" value="${value}" ${i === 0 ? 'checked' : ''}>
+        <span class="delivery-option__icon" aria-hidden="true">${opt.icon}</span>
         <span class="delivery-option__label">${escapeHTML(opt.label)}</span>
         <span class="delivery-option__hint">${escapeHTML(opt.hint)}</span>
       </label>`).join('');
@@ -300,9 +301,15 @@
 
   /** Dòng ghi chú dưới nút đặt xe đổi theo phương thức thanh toán */
   function updatePayNote() {
-    els.payNote.textContent = getPayment() === 'transfer'
-      ? 'Đặt xong, tụi mình hiện mã QR để bạn chuyển khoản (tài khoản demo – không chuyển tiền thật). Số tiền trên là tạm tính, hệ thống sẽ xác nhận lại khi lưu đơn.'
-      : 'Chưa cần thanh toán – bạn trả tiền mặt khi nhận xe. Số tiền trên là tạm tính, hệ thống sẽ xác nhận lại khi lưu đơn.';
+    const kind = PAYMENT_METHODS[getPayment()].kind;
+    const tail = ' Số tiền trên là tạm tính, hệ thống sẽ xác nhận lại khi lưu đơn.';
+    const notes = {
+      cash: 'Chưa cần thanh toán – bạn trả tiền mặt khi nhận xe.',
+      bank: 'Đặt xong, bấm "Thanh toán ngay" để xem mã QR chuyển khoản (tài khoản demo – không chuyển tiền thật).',
+      wallet: 'Đặt xong, bấm "Thanh toán ngay" để thanh toán mô phỏng qua ví – không trừ tiền thật.',
+      card: 'Đặt xong, bấm "Thanh toán ngay" để thanh toán mô phỏng bằng thẻ thử nghiệm – không nhập thẻ thật.'
+    };
+    els.payNote.textContent = notes[kind] + tail;
   }
 
   /** Ngày từ URL (nếu hợp lệ), ngược lại: nhận ngày mai, trả ngày kia */
@@ -453,8 +460,8 @@
   function showSuccess(data, booking) {
     const code = String(data.booking_code);
     const days = data.days ?? diffDays(booking.pickupDate, booking.returnDate);
-    const method = data.payment_method || booking.paymentMethod || 'cash';
-    const isTransfer = method === 'transfer';
+    const method = paymentMethodOf(data.payment_method || booking.paymentMethod);
+    const needPay = PAYMENT_METHODS[method].kind !== 'cash';
     const modal = openModal({
       content: `
         <div class="success">
@@ -473,19 +480,29 @@
             ${data.discount ? `<div><dt>Ưu đãi</dt><dd>−${formatVND(data.discount)}</dd></div>` : ''}
             <div class="success__total"><dt>Tổng tiền</dt><dd>${formatVND(data.total)}</dd></div>
           </dl>
-          ${isTransfer ? `
-            <h3 class="success__pay-title">Chuyển khoản để hoàn tất</h3>
-            ${paymentInfoHTML({ code, total: data.total })}` : ''}
-          <p class="text-small text-muted">${isTransfer
-            ? 'Mã đơn đã được lưu trên thiết bị này – bạn có thể mở lại mã QR, tra cứu, đổi ngày hoặc huỷ ở trang Đơn thuê.'
+          ${needPay ? `
+            <div class="success__pay">
+              <p>Đơn đang <strong>Chưa thanh toán</strong>. Bấm nút bên dưới để thanh toán (mô phỏng, không trừ tiền thật).</p>
+              <button type="button" class="btn btn--primary btn--block" data-pay-now>${PAYMENT_METHODS[method].icon} Thanh toán ngay</button>
+            </div>` : ''}
+          <p class="text-small text-muted">${needPay
+            ? 'Mã đơn đã được lưu trên thiết bị này – bạn có thể thanh toán sau, tra cứu, đổi ngày hoặc huỷ ở trang Đơn thuê.'
             : 'Tụi mình sẽ gọi xác nhận trong ít phút. Mã đơn đã được lưu trên thiết bị này – bạn có thể tra cứu, đổi ngày hoặc huỷ ở trang Đơn thuê.'}</p>
           <div class="modal__actions">
             <a class="btn btn--ghost" href="./xe.html">Thuê thêm xe</a>
-            <a class="btn btn--primary" href="./don-thue.html">Xem đơn của tôi</a>
+            <a class="btn ${needPay ? 'btn--outline' : 'btn--primary'}" href="./don-thue.html">Xem đơn của tôi</a>
           </div>
         </div>`
     });
-    bindCopyButtons(modal);   // nút sao chép mã đơn + số tài khoản / số tiền / nội dung CK
+    bindCopyButtons(modal);   // nút sao chép mã đơn
+
+    // "Thanh toán ngay" → mở modal thanh toán tương ứng (chuyển khoản / ví / thẻ)
+    const payNow = modal.querySelector('[data-pay-now]');
+    if (payNow) {
+      payNow.addEventListener('click', () => openPaymentModal({
+        code, total: data.total, method, phone: booking.phone
+      }));
+    }
   }
 
   /* =========================================================

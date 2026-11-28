@@ -114,7 +114,7 @@ async function getRelatedBikes(category, excludeSlug, limit = 4) {
  * booking = { motorbikeId, name, phone, email, pickupDate, returnDate,
  *             deliveryOption, deliveryAddress, quantity, note, paymentMethod }
  * Ngày dạng 'yyyy-mm-dd' (dùng toISODate trong utils.js).
- * paymentMethod: 'cash' (mặc định) | 'transfer'
+ * paymentMethod: 'cash' (mặc định) | 'transfer' | 'momo' | 'zalopay' | 'card'
  * data = { booking_code, days, subtotal, discount, delivery_fee, total, payment_method, payment_status }
  */
 async function createBooking(booking) {
@@ -131,7 +131,18 @@ async function createBooking(booking) {
     p_delivery_address: isStore ? null : (String(b.deliveryAddress || '').trim() || null),
     p_quantity: Number(b.quantity) || 1,
     p_note: String(b.note || '').trim() || null,
-    p_payment_method: b.paymentMethod === 'transfer' ? 'transfer' : 'cash'
+    p_payment_method: ['transfer', 'momo', 'zalopay', 'card'].includes(b.paymentMethod) ? b.paymentMethod : 'cash'
+  }));
+}
+
+/**
+ * THANH TOÁN MÔ PHỎNG – đổi đơn momo / zalopay / card sang 'paid' (không có tiền thật).
+ * data = { booking_code, payment_method, payment_status: 'paid', total }
+ */
+async function simulatePayment(bookingCode, phone) {
+  return _run((c) => c.rpc('simulate_payment', {
+    p_booking_code: String(bookingCode || '').trim().toUpperCase(),
+    p_phone: String(phone || '').trim()
   }));
 }
 

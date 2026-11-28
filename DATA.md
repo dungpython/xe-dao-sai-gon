@@ -59,16 +59,17 @@ Nhãn hiển thị của `category`:
 | subtotal, discount, delivery_fee, total | int | VNĐ, do DB tính |
 | note | text null | |
 | status | text | `pending` (Chờ xác nhận) · `confirmed` (Đã xác nhận – admin đổi trong Table Editor) |
-| payment_method | text | `cash` (Tiền mặt khi nhận xe – mặc định) · `transfer` (Chuyển khoản QR) |
-| payment_status | text | `unpaid` (Chưa thanh toán – mặc định) · `paid` (Đã thanh toán – admin đổi trong Table Editor) |
+| payment_method | text | `cash` (Tiền mặt khi nhận xe – mặc định) · `transfer` (Chuyển khoản QR) · `momo` (Ví MoMo – demo) · `zalopay` (ZaloPay – demo) · `card` (Thẻ – demo) |
+| payment_status | text | `unpaid` (Chưa thanh toán – mặc định) · `paid` (Đã thanh toán: chuyển khoản do admin đổi trong Table Editor; ví / thẻ do RPC `simulate_payment`) |
+| paid_at | timestamptz null | Thời điểm `simulate_payment` ghi nhận thanh toán |
 | created_at, updated_at | timestamptz | |
 
-> 2 cột `payment_*` được thêm bằng `database/payment_update.sql` (chạy sau `supabase_schema.sql`, không xoá dữ liệu cũ). Thanh toán là **mô phỏng**: mã VietQR trỏ tới tài khoản demo trong `js/config.js` (`BANK_ID`, `BANK_ACCOUNT`, `BANK_ACCOUNT_NAME`).
+> Các cột thanh toán được thêm bằng `database/payment_update.sql` rồi `database/payment_update_v2.sql` (chạy theo thứ tự, sau `supabase_schema.sql`, không xoá dữ liệu cũ). Thanh toán là **mô phỏng**: VietQR trỏ tới tài khoản demo trong `js/config.js` (`BANK_ID`, `BANK_ACCOUNT`, `BANK_ACCOUNT_NAME`); ví / thẻ chỉ giả lập. **Không lưu bất kỳ thông tin thẻ nào** vào database.
 
 ## 4. Bảo mật (RLS)
 
 - `motorbikes`: bật RLS, policy **cho phép mọi người SELECT**. Thêm/sửa/xoá xe → admin dùng **Supabase Table Editor**.
-- `bookings`: bật RLS, **không có policy** → web không thể đọc/ghi trực tiếp (tránh lộ SĐT khách). Mọi thao tác đi qua 4 hàm RPC `security definer`, yêu cầu đúng **mã đơn + SĐT**.
+- `bookings`: bật RLS, **không có policy** → web không thể đọc/ghi trực tiếp (tránh lộ SĐT khách). Mọi thao tác đi qua các hàm RPC `security definer` (4 hàm đơn thuê + `simulate_payment`), yêu cầu đúng **mã đơn + SĐT**.
 
 ## 5. Hợp đồng RPC (web gọi bằng `supabase.rpc`)
 
@@ -87,7 +88,7 @@ const { data, error } = await supabase.rpc('create_booking', {
   p_delivery_address: '12 Lê Lợi', // null nếu store
   p_quantity: 1,
   p_note: null,
-  p_payment_method: 'transfer'     // cash (mặc định) | transfer
+  p_payment_method: 'transfer'     // cash (mặc định) | transfer | momo | zalopay | card
 });
 // data = { booking_code, days, subtotal, discount, delivery_fee, total,
 //          payment_method, payment_status }   // payment_status luôn 'unpaid' khi tạo
@@ -125,11 +126,23 @@ const { data, error } = await supabase.rpc('cancel_booking', {
 ```
 Lỗi thêm: `Đơn đã thanh toán, vui lòng gọi hotline để huỷ và hoàn tiền` · `Đơn đã qua ngày nhận xe, không thể huỷ trên web`.
 
-### 5.6 Mã VietQR (thanh toán mô phỏng – ảnh tĩnh, không gọi API)
+### 5.6 `simulate_payment` – giả lập thanh toán (chỉ momo / zalopay / card)
+```js
+const { data, error } = await supabase.rpc('simulate_payment', {
+  p_booking_code: 'XD261128-A1B2', p_phone: '0901234567'
+});
+// data = { booking_code, payment_method, payment_status: 'paid', total }
+```
+Lỗi: `Không tìm thấy đơn thuê (...)` · `Phương thức này không hỗ trợ thanh toán mô phỏng` (cash / transfer) · `Đơn này đã được thanh toán`. Web gọi qua `simulatePayment(code, phone)` trong `js/api.js`.
+
+### 5.7 Mã VietQR (chuyển khoản mô phỏng – ảnh tĩnh, không gọi API)
 ```
 https://img.vietqr.io/image/{BANK_ID}-{BANK_ACCOUNT}-compact2.png?amount={total}&addInfo={booking_code}&accountName={BANK_ACCOUNT_NAME}
 ```
 Mọi giá trị đều `encodeURIComponent`. Tạo bằng `buildVietQRUrl(total, code)` trong `js/utils.js`.
+
+### 5.8 Mã QR demo cho ví (tạo tại trình duyệt)
+Thư viện `qrcode-generator@1.4.4` (cdnjs, có SRI) vẽ SVG từ chuỗi `XEDAOSAIGON-DEMO|<ví>|<mã đơn>|<số tiền>` – chỉ chứa thông tin đơn, không phải mã thanh toán thật.
 
 ### 5.5 Đọc xe
 ```js

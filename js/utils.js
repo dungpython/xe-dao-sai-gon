@@ -24,10 +24,20 @@ const STATUS_LABELS = {
   confirmed: 'Đã xác nhận'
 };
 
+/* Phương thức thanh toán (MÔ PHỎNG – không kết nối cổng thanh toán thật).
+   kind: cash = trả khi nhận xe · bank = chuyển khoản, admin xác nhận · wallet / card = bấm "Giả lập thanh toán" */
 const PAYMENT_METHODS = {
-  cash: { label: 'Tiền mặt khi nhận xe', hint: 'Trả khi nhận xe' },
-  transfer: { label: 'Chuyển khoản (quét mã QR)', hint: 'Quét mã VietQR' }
+  cash: { label: 'Tiền mặt khi nhận xe', short: 'Tiền mặt', hint: 'Trả khi nhận xe', icon: '💵', kind: 'cash' },
+  transfer: { label: 'Chuyển khoản ngân hàng (QR)', short: 'Chuyển khoản', hint: 'Quét mã VietQR', icon: '🏦', kind: 'bank' },
+  momo: { label: 'Ví MoMo (demo)', short: 'Ví MoMo', hint: 'Mô phỏng', icon: '📱', kind: 'wallet' },
+  zalopay: { label: 'ZaloPay (demo)', short: 'ZaloPay', hint: 'Mô phỏng', icon: '📱', kind: 'wallet' },
+  card: { label: 'Thẻ tín dụng/ghi nợ (demo)', short: 'Thẻ', hint: 'Thẻ thử nghiệm', icon: '💳', kind: 'card' }
 };
+
+/** Phương thức hợp lệ (dữ liệu lạ → coi như tiền mặt) */
+function paymentMethodOf(value) {
+  return PAYMENT_METHODS[value] ? value : 'cash';
+}
 
 const PAYMENT_STATUS_LABELS = {
   unpaid: 'Chưa thanh toán',
@@ -490,18 +500,119 @@ function bindCopyButtons(root) {
   });
 }
 
-/** Modal thanh toán cho 1 đơn chuyển khoản chưa thanh toán (trang Đơn thuê) */
-function openPaymentModal({ code, total }) {
+const PAYMENT_DEMO_NOTE = 'Đây là thanh toán mô phỏng phục vụ đồ án, không trừ tiền thật.';
+
+/* Thẻ thử nghiệm cố định – CHỈ để hiển thị (readonly), không có ô cho khách nhập, không gửi / lưu đi đâu */
+const DEMO_CARD = { number: '4111 1111 1111 1111', expiry: '12/30', cvv: '123', name: 'XE DAO SAI GON DEMO' };
+
+/**
+ * Mã QR demo tạo tại trình duyệt bằng thư viện qrcode-generator (CDN).
+ * Chỉ chứa chuỗi thông tin đơn – không phải mã thanh toán thật. Thư viện lỗi → trả ''.
+ */
+function demoQrSVG(text) {
+  if (typeof qrcode !== 'function') return '';
+  try {
+    const qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    return qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true, alt: 'Mã QR demo' });
+  } catch (e) {
+    return '';
+  }
+}
+
+function _payIntro(code, total) {
+  return `<p class="pay-modal__intro">Đơn <strong>${escapeHTML(code)}</strong> · Số tiền <strong class="pay-box__amount">${formatVND(total)}</strong></p>`;
+}
+
+function _walletContent(method, code, total) {
+  const m = PAYMENT_METHODS[method];
+  const svg = demoQrSVG(`XEDAOSAIGON-DEMO|${method}|${code}|${Math.round(Number(total) || 0)}`);
+  return `
+    <div class="pay-box pay-box--demo">
+      <div class="pay-demo__qr">
+        ${svg || '<p class="pay-demo__noqr">Không tạo được mã QR demo – bạn vẫn có thể bấm nút giả lập bên dưới.</p>'}
+        <span class="pay-box__qr-hint">Mã QR demo chỉ chứa thông tin đơn, không quét để trả tiền thật được</span>
+      </div>
+      <dl class="pay-box__info">
+        <div><dt>Ví</dt><dd>${m.icon} ${escapeHTML(m.short)} <span class="chip">Mô phỏng</span></dd></div>
+        <div><dt>Mã đơn</dt><dd><strong>${escapeHTML(code)}</strong></dd></div>
+        <div><dt>Số tiền</dt><dd><strong class="pay-box__amount">${formatVND(total)}</strong></dd></div>
+      </dl>
+    </div>`;
+}
+
+function _cardContent() {
+  const field = (label, value, cls = '') => `
+    <label class="demo-card__field ${cls}">
+      <span>${label}</span>
+      <input type="text" value="${escapeHTML(value)}" readonly aria-readonly="true" autocomplete="off" tabindex="-1">
+    </label>`;
+  return `
+    <div class="pay-box pay-box--demo">
+      <div class="demo-card" aria-label="Thẻ thử nghiệm điền sẵn, không chỉnh sửa được">
+        <div class="demo-card__top"><span>💳 Thẻ thử nghiệm</span><span class="chip">Mô phỏng</span></div>
+        ${field('Số thẻ', DEMO_CARD.number, 'demo-card__field--wide')}
+        <div class="demo-card__row">
+          ${field('Hết hạn', DEMO_CARD.expiry)}
+          ${field('CVV', DEMO_CARD.cvv)}
+        </div>
+        ${field('Tên chủ thẻ', DEMO_CARD.name, 'demo-card__field--wide')}
+      </div>
+      <p class="pay-box__note" role="note">🔒 Thẻ thử nghiệm – không nhập thẻ thật. Thông tin thẻ đã điền sẵn và khoá, không gửi hay lưu đi đâu.</p>
+    </div>`;
+}
+
+/**
+ * Modal thanh toán MÔ PHỎNG cho 1 đơn chưa thanh toán.
+ * method: 'transfer' (QR VietQR, admin xác nhận) | 'momo' | 'zalopay' | 'card' (bấm giả lập → RPC simulate_payment)
+ * onPaid(data): gọi sau khi giả lập thành công để trang cập nhật trạng thái.
+ */
+function openPaymentModal({ code, total, method, phone, onPaid }) {
+  const key = paymentMethodOf(method);
+  const m = PAYMENT_METHODS[key];
+  if (m.kind === 'cash') return null;
+
+  let title;
+  let body;
+  if (m.kind === 'bank') {
+    title = 'Thanh toán chuyển khoản';
+    body = `${paymentInfoHTML({ code, total })}
+      <p class="pay-modal__hint">Trạng thái thanh toán do tụi mình xác nhận sau khi kiểm tra tài khoản.</p>`;
+  } else if (m.kind === 'wallet') {
+    title = `Thanh toán qua ${m.short} – MÔ PHỎNG`;
+    body = _walletContent(key, code, total);
+  } else {
+    title = 'Thanh toán bằng thẻ – MÔ PHỎNG';
+    body = _cardContent();
+  }
+
+  const canSimulate = m.kind === 'wallet' || m.kind === 'card';
   const modal = openModal({
-    title: 'Thanh toán chuyển khoản',
+    title,
     content: `
-      <p class="pay-modal__intro">Đơn <strong>${escapeHTML(code)}</strong> · Tổng tiền <strong>${formatVND(total)}</strong></p>
-      ${paymentInfoHTML({ code, total })}
+      <p class="pay-demo-note" role="note">🧪 ${PAYMENT_DEMO_NOTE}</p>
+      ${_payIntro(code, total)}
+      ${body}
       <div class="modal__actions">
-        <button type="button" class="btn btn--primary" data-modal-close>Đã hiểu</button>
+        ${canSimulate
+          ? `<button type="button" class="btn btn--ghost" data-modal-close>Để sau</button>
+             <button type="button" class="btn btn--primary" data-simulate>Giả lập thanh toán thành công</button>`
+          : '<button type="button" class="btn btn--primary" data-modal-close>Đã hiểu</button>'}
       </div>`
   });
   bindCopyButtons(modal);
+
+  const simBtn = modal.querySelector('[data-simulate]');
+  if (simBtn) {
+    simBtn.addEventListener('click', () => withLoading(simBtn, async () => {
+      const { data, error } = await simulatePayment(code, phone);
+      if (error) { toast(error.message, 'error'); return; }
+      closeModal();
+      toast(`Thanh toán mô phỏng thành công – đơn ${code} đã được ghi nhận "Đã thanh toán".`, 'success');
+      if (typeof onPaid === 'function') onPaid(data);
+    }, 'Đang xử lý…'));
+  }
   return modal;
 }
 

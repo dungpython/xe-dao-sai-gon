@@ -1402,7 +1402,52 @@ main section[id] { scroll-margin-top: var(--header-h); }
   font-size: 13px; line-height: 1.5; color: var(--text);
 }
 
-.success__pay-title { font-size: 17px; color: var(--secondary); margin: var(--sp-2) 0 12px; text-align: left; }
+.delivery-option__icon { font-size: 18px; line-height: 1; flex-shrink: 0; }
+
+/* Dòng nhắc "thanh toán mô phỏng" ở đầu mọi modal thanh toán */
+.pay-demo-note {
+  margin: 0 0 var(--sp-2); padding: 10px 12px; border-radius: 10px;
+  background: var(--bg-soft); border: 1px dashed var(--primary);
+  font-size: 13px; font-weight: 600; color: var(--secondary);
+}
+.pay-modal__hint { margin: 0 0 var(--sp-1); font-size: 13px; color: var(--text-muted); }
+
+/* QR demo (ví) – vẽ bằng SVG tại trình duyệt */
+.pay-demo__qr { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: var(--sp-2); }
+.pay-demo__qr svg {
+  width: 200px; height: 200px; max-width: 100%;
+  padding: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--white);
+}
+.pay-demo__noqr { margin: 0; padding: var(--sp-2); text-align: center; color: var(--text-muted); font-size: 14px; }
+.pay-box__qr-hint { text-align: center; }
+
+/* Thẻ thử nghiệm – chỉ hiển thị, ô khoá */
+.demo-card {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: var(--sp-2); border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--secondary), color-mix(in srgb, var(--secondary) 75%, var(--white)));
+  color: var(--white);
+}
+.demo-card__top { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+.demo-card__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.demo-card__field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; opacity: .95; }
+.demo-card__field input {
+  width: 100%; min-height: 40px; padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--white) 35%, transparent); border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--white) 12%, transparent); color: var(--white);
+  font-size: 15px; font-weight: 600; letter-spacing: .5px;
+  cursor: not-allowed;
+}
+.demo-card__field input:focus { outline: none; }
+
+/* Khối "Thanh toán ngay" trong modal đặt xe thành công */
+.success__pay {
+  margin: 0 0 var(--sp-2); padding: 12px var(--sp-2); border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 22%, var(--white)); border: 1px solid var(--accent);
+  text-align: left; font-size: 14px;
+}
+.success__pay p { margin: 0 0 10px; }
+
 .pay-modal__intro { margin-bottom: var(--sp-2); color: var(--text-muted); }
 .pay-modal__intro strong { color: var(--text); }
 

@@ -50,7 +50,7 @@
 | F13 | FAQ dạng accordion, thủ tục & chính sách | Trang chủ / Về chúng tôi | – | Should |
 | F14 | Đánh giá khách hàng (dữ liệu tĩnh trong JS) | Trang chủ | – | Should |
 | F15 | Trang Admin tự làm | – | – | Won't (dùng Supabase Table Editor) |
-| F16 | **Thanh toán mô phỏng**: chọn "Tiền mặt khi nhận xe" hoặc "Chuyển khoản (quét mã QR)" khi đặt xe; chuyển khoản → hiện mã VietQR (số tiền + nội dung = mã đơn); trang Đơn thuê hiện trạng thái thanh toán, nút "Thanh toán" mở lại QR | Chi tiết xe + Đơn thuê | INSERT (`p_payment_method`), SELECT | Should |
+| F16 | **Thanh toán mô phỏng** – 5 phương thức khi đặt xe: Tiền mặt khi nhận xe (mặc định) · Chuyển khoản ngân hàng (mã VietQR, admin xác nhận) · Ví MoMo (demo) · ZaloPay (demo) · Thẻ tín dụng/ghi nợ (demo, thẻ thử nghiệm điền sẵn). Ví / thẻ có nút "Giả lập thanh toán thành công". Trang Đơn thuê hiện trạng thái thanh toán và nút "Thanh toán" | Chi tiết xe + Đơn thuê | INSERT (`p_payment_method`), SELECT, **UPDATE** (RPC `simulate_payment`) | Should |
 
 ### Quy tắc nghiệp vụ (logic)
 
@@ -62,13 +62,16 @@
 - **Tổng tiền** = tiền thuê − ưu đãi + phí giao xe. Hiển thị dạng `150.000đ`.
 - Số điện thoại: 10 chữ số, bắt đầu bằng 0. Họ tên ≥ 2 ký tự. Email không bắt buộc.
 - Chỉ được đổi ngày/huỷ khi **chưa qua ngày nhận xe** và **chưa thanh toán** (đơn đã thanh toán phải gọi hotline để đổi / huỷ và hoàn tiền).
-- **Thanh toán**: mặc định tiền mặt khi nhận xe. Chuyển khoản dùng mã VietQR tới **tài khoản demo** (không nhận tiền thật); nội dung chuyển khoản = mã đơn. Đơn mới luôn "Chưa thanh toán"; admin đổi sang "Đã thanh toán" trong Supabase Table Editor.
+- **Thanh toán** (mô phỏng, không trừ tiền thật): đơn mới luôn "Chưa thanh toán".
+  - Tiền mặt: trả khi nhận xe, không có nút thanh toán.
+  - Chuyển khoản: mã VietQR tới **tài khoản demo**, nội dung chuyển khoản = mã đơn; admin đổi sang "Đã thanh toán" trong Supabase Table Editor.
+  - Ví MoMo / ZaloPay / Thẻ: modal mô phỏng → nút "Giả lập thanh toán thành công" gọi RPC `simulate_payment` → "Đã thanh toán". Thẻ là **thẻ thử nghiệm điền sẵn, khoá** – không có ô cho khách nhập, không gửi / lưu thông tin thẻ. Không dùng logo, màu hay bố cục giống ví thật.
 - Mã đơn dạng `XD261128-A1B2`, do database sinh ra.
 - Giá được **database tính lại** khi lưu; số tiền ở trình duyệt chỉ để xem trước.
 
 ## 5. Non-Goals (ngoài phạm vi phiên bản này)
 
-- Thanh toán mô phỏng, không kết nối cổng thanh toán thật (mã VietQR trỏ tới tài khoản demo; trạng thái "Đã thanh toán" do admin cập nhật thủ công).
+- Thanh toán mô phỏng, không kết nối cổng thật (VietQR trỏ tới tài khoản demo; ví MoMo / ZaloPay / thẻ chỉ là giả lập, không gọi API của ví hay ngân hàng).
 - Không đăng ký/đăng nhập tài khoản khách hàng.
 - Không kiểm tra xe còn trống theo ngày (tồn kho theo lịch).
 - Không đa ngôn ngữ (chỉ tiếng Việt).

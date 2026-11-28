@@ -29,8 +29,8 @@
   const findOrder = (code) => orders.find((o) => o.booking_code === code);
   const isLocked = (o) => String(o.pickup_date) < todayISO();   // DB: pickup_date < hôm nay → khoá
   const isPaid = (o) => o.payment_status === 'paid';             // DB: đã thanh toán → không đổi/huỷ trên web
-  const payMethod = (o) => (o.payment_method === 'transfer' ? 'transfer' : 'cash');
-  const needsPayment = (o) => payMethod(o) === 'transfer' && !isPaid(o);
+  const payMethod = (o) => paymentMethodOf(o.payment_method);
+  const needsPayment = (o) => PAYMENT_METHODS[payMethod(o)].kind !== 'cash' && !isPaid(o);   // mọi phương thức trừ tiền mặt
 
   /* =========================================================
      1. RENDER
@@ -429,7 +429,18 @@
       const { action, code } = btn.dataset;
       if (action === 'pay') {
         const o = findOrder(code);
-        if (o && needsPayment(o)) openPaymentModal({ code: o.booking_code, total: o.total });
+        if (!o || !needsPayment(o)) return;
+        openPaymentModal({
+          code: o.booking_code,
+          total: o.total,
+          method: payMethod(o),
+          phone: o.phone,
+          onPaid: () => {            // ví / thẻ giả lập thành công → cập nhật thẻ đơn ngay
+            o.payment_status = 'paid';
+            renderList();
+            highlight(o.booking_code);
+          }
+        });
       } else if (action === 'reschedule') openReschedule(code);
       else if (action === 'cancel') openCancel(code);
       else if (action === 'retry') loadSaved();

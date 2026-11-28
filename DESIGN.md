@@ -87,18 +87,19 @@ Góc phải dưới, xếp dọc: tròn 52px **Zalo** (xanh `--zalo`) và **Gọ
 Góc phải trên (mobile: trên cùng giữa), tự ẩn sau 3,5 giây, có nút ×. Màu: thành công `--success`, lỗi `--danger`, thông tin `--secondary`.
 
 ### 5.9 Modal
-Lớp phủ đen 50%, hộp trắng bo 16px, tối đa 480px. Đóng bằng nút ×, phím Esc, bấm ra ngoài. Dùng cho: đặt xe thành công, đổi ngày, xác nhận huỷ, thanh toán chuyển khoản.
-
-### 5.11 Khối chuyển khoản (thanh toán mô phỏng)
-Thẻ trắng viền `--border`, bo 16px:
-- Trên: ảnh **mã VietQR** rộng 220px (mobile 200px), bo 12px + dòng phụ "Mở app ngân hàng → Quét mã QR". Ảnh lỗi → bỏ hẳn khối ảnh, chỉ giữ thông tin chữ.
-- Danh sách 2 cột (nhãn `--text-muted` trái, giá trị phải, ngăn bằng gạch đứt): Ngân hàng · Số tài khoản · Chủ tài khoản · Số tiền (màu `--primary`) · Nội dung CK (= mã đơn). Số tài khoản, số tiền, nội dung có nút viên thuốc viền cam "Sao chép" → toast "Đã sao chép: …".
-- Dưới: hộp cảnh báo nền vàng nhạt (từ `--accent`) "⚠️ Tài khoản demo phục vụ đồ án – vui lòng không chuyển tiền thật. Tụi mình sẽ xác nhận thanh toán trong ít phút."
+Lớp phủ đen 50%, hộp trắng bo 16px, tối đa 480px. Đóng bằng nút ×, phím Esc, bấm ra ngoài. Dùng cho: đặt xe thành công, đổi ngày, xác nhận huỷ, thanh toán (5.11).
 
 ### 5.10 Trạng thái
 - **Đang tải**: khung xương (skeleton) xám nhấp nháy thay cho thẻ xe.
 - **Trống**: icon + "Không tìm thấy xe phù hợp" + nút "Xoá bộ lọc".
 - **Lỗi kết nối**: "Không tải được dữ liệu, vui lòng thử lại" + nút "Thử lại".
+
+### 5.11 Modal thanh toán (MÔ PHỎNG)
+Nguyên tắc chung: **không dùng logo, màu nhận diện hay bố cục giống trang MoMo / ZaloPay / ngân hàng thật** – chỉ ghi tên ví + icon chung (🏦 📱 💳) và màu của DESIGN.
+- Đầu mọi modal: hộp nền `--bg-soft` viền đứt `--primary`: "🧪 Đây là thanh toán mô phỏng phục vụ đồ án, không trừ tiền thật." Sau đó dòng "Đơn XD… · Số tiền …" (số tiền màu `--primary`).
+- **Chuyển khoản** (tiêu đề "Thanh toán chuyển khoản"): thẻ trắng viền `--border`, bo 16px. Ảnh **mã VietQR** rộng 220px (mobile 200px) + "Mở app ngân hàng → Quét mã QR" (ảnh lỗi → bỏ khối ảnh, chỉ giữ chữ). Danh sách 2 cột ngăn gạch đứt: Ngân hàng · Số tài khoản · Chủ tài khoản · Số tiền · Nội dung CK (= mã đơn); 3 dòng có nút viên thuốc viền cam "Sao chép". Hộp vàng nhạt "⚠️ Tài khoản demo… vui lòng không chuyển tiền thật…". Dòng phụ "Trạng thái thanh toán do tụi mình xác nhận…". Nút "Đã hiểu".
+- **Ví MoMo / ZaloPay** (tiêu đề "Thanh toán qua [tên ví] – MÔ PHỎNG"): mã **QR demo** SVG 200px nền trắng viền `--border` (thư viện lỗi → dòng chữ thay thế) + "Mã QR demo chỉ chứa thông tin đơn…"; danh sách Ví (📱 tên ví + chip "Mô phỏng") · Mã đơn · Số tiền. Nút phụ "Để sau" + nút chính "Giả lập thanh toán thành công" (loading khi gửi).
+- **Thẻ** (tiêu đề "Thanh toán bằng thẻ – MÔ PHỎNG"): khung thẻ nền gradient `--secondary`, chữ trắng, chip "Mô phỏng"; 4 ô **readonly** điền sẵn (Số thẻ 4111 1111 1111 1111 · Hết hạn 12/30 · CVV 123 · Tên XE DAO SAI GON DEMO), con trỏ `not-allowed`. Hộp vàng nhạt "🔒 Thẻ thử nghiệm – không nhập thẻ thật…". Nút như ví. **Không có ô cho khách tự nhập thẻ.**
 
 ## 6. Bố cục từng trang
 
@@ -131,9 +132,9 @@ Thứ tự section (nền xen kẽ trắng / `--bg-soft`):
 ### 6.4 Chi tiết xe – `xe-chi-tiet.html?slug=...`
 - Breadcrumb `Trang chủ / Thuê xe / Honda Vision`.
 - 2 cột: trái ảnh lớn vuông; phải tên xe, nhãn loại, giá, bảng thông số (Hãng, Dung tích, Hộp số, Số chỗ, Bằng lái), mô tả, "Phù hợp với", danh sách "Đã bao gồm: 2 mũ bảo hiểm, áo mưa, khoá chống trộm".
-- **Form đặt xe `#dat-xe`** (thẻ nổi, desktop dính khi cuộn): Ngày nhận* · Ngày trả* · Số xe (1–5)* · Hình thức nhận xe* (radio 3 lựa chọn, kèm phí) · Địa chỉ giao (chỉ hiện khi chọn giao xe)* · Họ tên* · SĐT* · Email · Ghi chú · **Phương thức thanh toán*** (radio cùng kiểu "Hình thức nhận xe": "Tiền mặt khi nhận xe" – mặc định · "Chuyển khoản (quét mã QR)"; chữ phụ bên phải ẩn trên mobile).
+- **Form đặt xe `#dat-xe`** (thẻ nổi, desktop dính khi cuộn): Ngày nhận* · Ngày trả* · Số xe (1–5)* · Hình thức nhận xe* (radio 3 lựa chọn, kèm phí) · Địa chỉ giao (chỉ hiện khi chọn giao xe)* · Họ tên* · SĐT* · Email · Ghi chú · **Phương thức thanh toán*** (radio cùng kiểu "Hình thức nhận xe", mỗi dòng có icon: 💵 Tiền mặt khi nhận xe – mặc định · 🏦 Chuyển khoản ngân hàng (QR) · 📱 Ví MoMo (demo) · 📱 ZaloPay (demo) · 💳 Thẻ tín dụng/ghi nợ (demo); chữ phụ bên phải ẩn trên mobile).
 - **Ô tính tiền** cập nhật ngay: `150.000đ × 3 ngày × 1 xe` · Ưu đãi · Phí giao · **Tổng cộng** (to, màu cam).
-- Nút "Xác nhận đặt xe" (loading khi gửi); dòng chú thích dưới nút đổi theo phương thức thanh toán. Thành công → modal: icon ✓, "Đặt xe thành công!", **mã đơn** to + nút copy, tóm tắt (có dòng "Thanh toán"), tổng tiền; nếu chọn chuyển khoản thêm tiêu đề "Chuyển khoản để hoàn tất" + **khối chuyển khoản (5.11)**; nút "Xem đơn của tôi" → `don-thue.html`.
+- Nút "Xác nhận đặt xe" (loading khi gửi); dòng chú thích dưới nút đổi theo phương thức thanh toán. Thành công → modal: icon ✓, "Đặt xe thành công!", **mã đơn** to + nút copy, tóm tắt (có dòng "Thanh toán"), tổng tiền; tiền mặt → như cũ; phương thức khác → hộp vàng nhạt "Đơn đang Chưa thanh toán…" + nút chính full width "[icon] Thanh toán ngay" mở **modal thanh toán (5.11)** tương ứng; nút "Xem đơn của tôi" → `don-thue.html`.
 - Dưới cùng: "Xe cùng loại" (tối đa 4 thẻ).
 - Slug không tồn tại → trạng thái trống "Không tìm thấy xe" + nút về Danh sách xe.
 
@@ -141,7 +142,7 @@ Thứ tự section (nền xen kẽ trắng / `--bg-soft`):
 - Banner nhỏ + breadcrumb.
 - Thẻ tra cứu: SĐT* + Mã đơn* + nút "Tra cứu".
 - Mục "Đơn đã đặt trên thiết bị này" (từ localStorage) tự tải khi mở trang.
-- **Thẻ đơn**: ảnh xe nhỏ, tên xe, mã đơn, ngày nhận → ngày trả (số ngày), số xe, hình thức nhận, **phương thức thanh toán**, tổng tiền, 2 nhãn: trạng thái đơn ("Chờ xác nhận" vàng / "Đã xác nhận" xanh) + trạng thái thanh toán ("Chưa thanh toán" vàng / "Đã thanh toán" xanh). Nút: "💳 Thanh toán" (chính, chỉ với đơn chuyển khoản chưa thanh toán → mở modal chứa khối chuyển khoản 5.11) · "Đổi ngày" (phụ) · "Huỷ đơn" (đỏ).
+- **Thẻ đơn**: ảnh xe nhỏ, tên xe, mã đơn, ngày nhận → ngày trả (số ngày), số xe, hình thức nhận, **phương thức thanh toán**, tổng tiền, 2 nhãn: trạng thái đơn ("Chờ xác nhận" vàng / "Đã xác nhận" xanh) + trạng thái thanh toán ("Chưa thanh toán" vàng / "Đã thanh toán" xanh). Nút: "💳 Thanh toán" (chính, với mọi đơn **chưa thanh toán trừ tiền mặt** → mở modal 5.11 theo phương thức; ví / thẻ giả lập xong thì thẻ đơn đổi ngay sang "Đã thanh toán") · "Đổi ngày" (phụ) · "Huỷ đơn" (đỏ).
   - Đơn **đã thanh toán**: ẩn Đổi ngày / Huỷ đơn, hiện dòng nền xanh nhạt "Đơn đã thanh toán – gọi hotline để thay đổi".
   - Đơn đã qua ngày nhận: ẩn 2 nút, hiện "Liên hệ hotline để thay đổi".
 - Modal đổi ngày: 2 ô ngày + tiền mới xem trước + "Lưu thay đổi".

@@ -244,6 +244,17 @@ _(Trước đó tôi tự chạy `database/payment_update.sql` trên Supabase: t
 - Lỗi gặp & cách sửa: nút "Sao chép" báo lỗi khi Clipboard API bị chặn (trang không có focus / trình duyệt cũ / http) → `copyText` thêm cách dự phòng `execCommand('copy')`.
 - Để lại 1 đơn chuyển khoản test (`XD261128-D877`, SĐT 0900000005) để tôi tự đổi `payment_status = paid` trong Supabase và kiểm tra.
 
+### Prompt 26 – Thanh toán mô phỏng v2: thêm MoMo, ZaloPay, thẻ (demo)
+_(Trước đó tôi chạy thêm `database/payment_update_v2.sql`: `payment_method` có thêm `momo`, `zalopay`, `card`; cột `paid_at`; RPC mới `simulate_payment(p_booking_code, p_phone)` đổi đơn ví / thẻ sang `paid`.)_
+> Hãy làm tính năng THANH TOÁN MÔ PHỎNG: 1. Form đặt xe: radio Tiền mặt (mặc định) · Chuyển khoản ngân hàng (QR) · Ví MoMo (demo) · ZaloPay (demo) · Thẻ tín dụng/ghi nợ (demo); api.js gửi p_payment_method, thêm simulatePayment. 2. Chuyển khoản: QR VietQR + thông tin chữ + sao chép, ảnh lỗi chỉ hiện chữ, admin xác nhận. 3. MoMo / ZaloPay: modal "Thanh toán qua [ví] – MÔ PHỎNG", QR demo tạo bằng thư viện QR qua CDN (nội dung "XEDAOSAIGON-DEMO|<ví>|<mã đơn>|<số tiền>"), nút "Giả lập thanh toán thành công" → simulatePayment; KHÔNG dùng logo, màu hay bố cục giống ví thật. 4. Thẻ: thẻ thử nghiệm ĐIỀN SẴN và KHOÁ (4111 1111 1111 1111 · 12/30 · 123 · XE DAO SAI GON DEMO), ghi "Thẻ thử nghiệm – không nhập thẻ thật"; tuyệt đối không có ô nhập thẻ, không gửi / lưu thẻ. 5. Mọi modal ghi "Đây là thanh toán mô phỏng phục vụ đồ án, không trừ tiền thật." 6. Modal đặt xe thành công: tiền mặt như cũ, phương thức khác có nút "Thanh toán ngay". 7. Trang Đơn thuê: nhãn Chưa / Đã thanh toán, nút "Thanh toán" cho đơn chưa trả (trừ tiền mặt), đơn đã trả ẩn Đổi ngày / Huỷ. 8. Cập nhật PRD, DATA, DESIGN, PROMPT_LOG. 9. Test từng phương thức, mobile, Console; commit và push.
+
+**Kết quả:**
+- Kiểm tra DB trước: tạo được đơn `momo` / `zalopay` / `card`; `simulate_payment` từ chối đơn tiền mặt ("Phương thức này không hỗ trợ thanh toán mô phỏng") và SĐT sai; các đơn thử đã huỷ.
+- Thư viện QR: `qrcode-generator@1.4.4` trên cdnjs, gắn **SRI** (tự tính sha512 khớp mã chính thức), chỉ nạp ở `xe-chi-tiet.html` và `don-thue.html`.
+- Sửa: `js/api.js` (5 phương thức, `simulatePayment`), `js/utils.js` (`PAYMENT_METHODS` 5 loại + icon/kind, `paymentMethodOf`, `demoQrSVG`, `DEMO_CARD` chỉ để hiển thị, `openPaymentModal` chung cho chuyển khoản / ví / thẻ, dòng nhắc mô phỏng ở mọi modal), `js/bike-detail.js` (5 radio có icon, chú thích theo loại, modal thành công có nút "Thanh toán ngay" thay cho QR hiện sẵn), `js/bookings.js` (nút Thanh toán cho mọi phương thức trừ tiền mặt, giả lập xong cập nhật thẻ đơn ngay), `css/style.css`, `PRD.md`, `DATA.md` (5.6 `simulate_payment`, 5.8 QR demo, cột `paid_at`), `DESIGN.md` (5.11 modal thanh toán, sắp lại đúng thứ tự mục), `CLAUDE.md`.
+- Test (SĐT 0900000006): tiền mặt → không có nút thanh toán; chuyển khoản → VietQR, không có nút giả lập; MoMo, ZaloPay, Thẻ → giả lập → DB `paid`, toast; thanh toán ZaloPay ngay ở trang Đơn thuê → thẻ đơn đổi "Đã thanh toán" và mất nút Đổi ngày / Huỷ; DB chặn huỷ / đổi ngày đơn đã trả; 4 ô thẻ đều `readonly`, không có `name`, không nằm trong form, gõ phím thật không đổi giá trị; mobile 375px không tràn; Console sạch.
+- Đơn test còn lại: chuyển khoản `XD261128-19D2` (để tôi tự đổi paid trong Table Editor) và 4 đơn đã thanh toán `XD261128-C0BD`, `-6857`, `-1701`, `-7F94` (không huỷ được trên web → xoá tay trong Supabase).
+
 ---
 
 ## Tổng kết
@@ -255,6 +266,6 @@ _(Trước đó tôi tự chạy `database/payment_update.sql` trên Supabase: t
 | Source code | https://github.com/dungpython/xe-dao-sai-gon |
 | Số trang | 5 (Trang chủ, Về chúng tôi, Danh sách xe, Chi tiết xe, Đơn thuê) |
 | Thao tác DB | INSERT (đặt xe) · UPDATE (đổi ngày) · DELETE (huỷ đơn) · SELECT (xem xe, tra cứu) – qua 4 RPC + RLS |
-| Thanh toán | Mô phỏng: tiền mặt khi nhận xe hoặc chuyển khoản mã VietQR tới tài khoản demo; trạng thái "Đã thanh toán" do admin cập nhật |
+| Thanh toán | Mô phỏng, 5 phương thức: tiền mặt · chuyển khoản VietQR tới tài khoản demo (admin xác nhận) · ví MoMo / ZaloPay / thẻ (demo, nút giả lập → RPC `simulate_payment`) |
 | Nhúng | Google Maps (About + footer), YouTube (Trang chủ) |
 | Lỗi đáng chú ý đã sửa | Ảnh .png ≠ .jpg trong DB; trùng tên hàm `getMyBookings`; `hidden` bị CSS ghi đè; focus modal; màu tự chế |
