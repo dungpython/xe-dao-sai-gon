@@ -119,6 +119,8 @@
       validateSearch();
     });
     inReturn.addEventListener('change', validateSearch);
+    // Bấm "Quay lại" từ xe.html (trình duyệt khôi phục trang từ cache) → trả nút về bình thường
+    window.addEventListener('pageshow', () => setButtonLoading(form.querySelector('[type="submit"]'), false));
     inPickup.addEventListener('blur', validateSearch);
     inReturn.addEventListener('blur', validateSearch);
 
@@ -131,6 +133,8 @@
         if (firstErr) firstErr.focus();
         return;
       }
+      // Phản hồi ngay khi chuyển trang (mạng chậm vẫn thấy nút đang xử lý)
+      setButtonLoading(form.querySelector('[type="submit"]'), true, 'Đang tìm xe…');
       window.location.href = buildUrl('./xe.html', {
         category: inCategory.value,
         pickup: inPickup.value,

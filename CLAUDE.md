@@ -57,5 +57,5 @@ Claude Code tự đọc file này mỗi phiên. Luôn đọc thêm `PRD.md`, `DE
 - [x] M3 Chi tiết xe + Đặt xe (INSERT) (28/11/2026 – hàm localStorage đổi tên thành `getSavedBookings` / `saveBooking` / `removeSavedBooking` vì `getMyBookings` là RPC trong api.js; CSS có `[hidden]{display:none!important}`; mobile có thanh tổng tiền dính đáy, ẩn nút nổi khi form hiện)
 - [x] M4 Đơn thuê: tra cứu, đổi ngày (UPDATE), huỷ (DELETE) (28/11/2026 – khoá đổi/huỷ khi `pickup_date < hôm nay` đúng như DB; tra cứu thành công thì lưu vào máy; đơn không còn trong DB tự bị bỏ khỏi localStorage; thêm `setFieldError`, `maskPhone` vào utils.js; sửa `openModal` focus sau khi modal hiện)
 - [x] M5 Về chúng tôi + Google Maps + YouTube (28/11/2026 – about.html không cần Supabase nên không nạp CDN/api.js; about.js chỉ đồng bộ liên hệ & src bản đồ từ config.js, HTML có sẵn giá trị DESIGN mục 8; YouTube đã nhúng ở Trang chủ từ M2)
-- [ ] M6 Kiểm thử UX & sửa lỗi
+- [x] M6 Kiểm thử UX & sửa lỗi (28/11/2026 – rà 9 mục: link, responsive 360/375/768/1280, loading/toast, trống & lỗi, title/meta/favicon, Console, chạy dưới thư mục con `/xe-dao-sai-gon/`, ảnh < 200KB, không secret; sửa: nút "Tìm xe" có loading, 7 màu tự chế → `color-mix()` từ biến DESIGN, bỏ `logo.png` gốc 816KB khỏi repo (chuyển vào `_anh-goc/`))
 - [ ] M7 GitHub + GitHub Pages

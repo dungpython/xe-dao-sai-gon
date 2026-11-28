@@ -132,7 +132,7 @@ main { min-height: 50vh; }
 
 /* Banner nhỏ cho trang con */
 .page-banner {
-  background: linear-gradient(135deg, var(--secondary) 0%, #16697d 100%);
+  background: linear-gradient(135deg, var(--secondary) 0%, color-mix(in srgb, var(--secondary) 82%, var(--white)) 100%);
   color: var(--white);
   padding: var(--sp-6) 0;
 }
@@ -298,13 +298,13 @@ main { min-height: 50vh; }
 .btn--outline:hover { background: var(--bg-soft); color: var(--primary); }
 
 .btn--danger { background: var(--danger); color: var(--white); }
-.btn--danger:hover { background: #b83939; color: var(--white); }
+.btn--danger:hover { background: color-mix(in srgb, var(--danger) 85%, var(--text)); color: var(--white); }
 
 .btn--white { background: var(--white); color: var(--primary); }
 .btn--white:hover { background: var(--bg-soft); color: var(--primary-dark); }
 
 .btn--zalo { background: var(--zalo); color: var(--white); }
-.btn--zalo:hover { background: #0052cc; color: var(--white); }
+.btn--zalo:hover { background: color-mix(in srgb, var(--zalo) 85%, var(--text)); color: var(--white); }
 
 .btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
 .btn--ghost:hover { border-color: var(--primary); color: var(--primary); }
@@ -338,8 +338,8 @@ main { min-height: 50vh; }
 .chip--accent { background: var(--accent); color: var(--text); border-color: var(--accent); }
 .chip--success { background: var(--success); color: var(--white); border-color: var(--success); }
 .chip--danger { background: var(--danger); color: var(--white); border-color: var(--danger); }
-.chip--pending { background: #FFF4D6; color: #8a6100; border-color: var(--accent); }
-.chip--confirmed { background: #E3F5EA; color: #1f7a45; border-color: var(--success); }
+.chip--pending { background: color-mix(in srgb, var(--accent) 25%, var(--white)); color: var(--text); border-color: var(--accent); }
+.chip--confirmed { background: color-mix(in srgb, var(--success) 14%, var(--white)); color: color-mix(in srgb, var(--success) 65%, var(--text)); border-color: var(--success); }
 
 /* ---------- 8. Card & thẻ xe ---------- */
 .card {
@@ -411,7 +411,7 @@ main { min-height: 50vh; }
 }
 textarea.form-control { min-height: 96px; resize: vertical; }
 .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(242, 107, 29, .2); }
-.form-control::placeholder { color: #9CA3AF; }
+.form-control::placeholder { color: var(--text-muted); opacity: .75; }
 
 .form-group.has-error .form-control { border-color: var(--danger); }
 .form-group.has-error .form-control:focus { box-shadow: 0 0 0 3px rgba(214, 69, 69, .2); }
@@ -497,7 +497,7 @@ textarea.form-control { min-height: 96px; resize: vertical; }
 
 /* ---------- 12. Trạng thái ---------- */
 .skeleton {
-  background: linear-gradient(90deg, #eef0f3 25%, #f7f8fa 37%, #eef0f3 63%);
+  background: linear-gradient(90deg, var(--border) 25%, color-mix(in srgb, var(--border) 40%, var(--white)) 37%, var(--border) 63%);
   background-size: 400% 100%;
   animation: skeleton 1.4s ease infinite;
   border-radius: 8px;
