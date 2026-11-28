@@ -103,6 +103,25 @@ function isValidEmail(email) {
   return v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 }
 
+/** Hiện / xoá lỗi dưới 1 ô nhập. Ô lỗi cần phần tử `<span class="form-error" id="<id ô>-error">`. */
+function setFieldError(input, message) {
+  if (!input) return;
+  const group = input.closest('.form-group');
+  const err = document.getElementById(`${input.id}-error`);
+  if (group) group.classList.toggle('has-error', !!message);
+  if (err) {
+    err.textContent = message || '';
+    input.setAttribute('aria-describedby', err.id);
+  }
+  input.setAttribute('aria-invalid', message ? 'true' : 'false');
+}
+
+/** "0901234567" -> "0901***567" (che bớt SĐT khi hiển thị) */
+function maskPhone(phone) {
+  const p = String(phone || '');
+  return p.length >= 7 ? `${p.slice(0, 4)}***${p.slice(-3)}` : p;
+}
+
 /* ---------- Escape HTML (chống chèn mã khi render chuỗi) ---------- */
 function escapeHTML(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => ({
@@ -238,8 +257,12 @@ function openModal({ title = '', content = '', onClose = null } = {}) {
   _activeModal = modal;
   requestAnimationFrame(() => {
     modal.classList.add('is-open');
-    const focusable = modal.querySelector('input, select, textarea, button:not(.modal__close)') || modal.querySelector('.modal__close');
-    if (focusable) focusable.focus();
+    // Đợi trình duyệt áp dụng visibility: visible rồi mới focus (phần tử đang hidden thì focus() bị bỏ qua)
+    setTimeout(() => {
+      if (_activeModal !== modal) return;
+      const focusable = modal.querySelector('input, select, textarea, button:not(.modal__close), a[href]') || modal.querySelector('.modal__close');
+      if (focusable) focusable.focus();
+    }, 30);
   });
   return modal;
 }

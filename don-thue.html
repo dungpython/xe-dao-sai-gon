@@ -24,12 +24,39 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="placeholder-box">
-          <p>Tra cứu đơn, đổi ngày và huỷ đơn sẽ làm ở module M4.</p>
-          <a class="btn btn--primary" href="./xe.html">Thuê xe ngay</a>
+    <section class="section bookings-section">
+      <div class="container bookings-layout">
+
+        <!-- Thẻ tra cứu -->
+        <form class="card lookup-card" id="lookup-form" novalidate aria-labelledby="lookup-title">
+          <h2 class="lookup-card__title" id="lookup-title">🔎 Tra cứu đơn thuê</h2>
+          <p class="text-muted text-small">Nhập số điện thoại và mã đơn bạn nhận được khi đặt xe (dạng <strong>XD261128-A1B2</strong>).</p>
+          <div class="lookup-card__grid">
+            <div class="form-group">
+              <label class="form-label" for="lk-phone">Số điện thoại<span class="req">*</span></label>
+              <input type="tel" id="lk-phone" class="form-control" maxlength="14" inputmode="tel" autocomplete="tel" placeholder="0901234567">
+              <span class="form-error" id="lk-phone-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lk-code">Mã đơn<span class="req">*</span></label>
+              <input type="text" id="lk-code" class="form-control lookup-card__code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XD261128-A1B2">
+              <span class="form-error" id="lk-code-error"></span>
+            </div>
+            <div class="form-group lookup-card__submit">
+              <button type="submit" class="btn btn--primary btn--block" id="lk-submit">Tra cứu</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Đơn đã đặt trên thiết bị này -->
+        <div class="my-bookings">
+          <div class="my-bookings__head">
+            <h2 class="my-bookings__title">Đơn đã đặt trên thiết bị này</h2>
+            <span class="text-muted text-small" id="my-count" aria-live="polite"></span>
+          </div>
+          <div class="booking-list" id="booking-list" aria-live="polite" aria-busy="true"></div>
         </div>
+
       </div>
     </section>
   </main>
