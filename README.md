@@ -3,8 +3,8 @@
 Website cho thuê xe máy du lịch tại TP.HCM – đặt xe online, giao xe tận nơi, tự tra cứu/đổi ngày/huỷ đơn.
 Đồ án cuối khoá **Vibe Coding Thực Chiến** (thương hiệu hư cấu, phục vụ học tập).
 
-- 🌐 Website: `https://<username>.github.io/<repo>/`  ← cập nhật sau khi deploy
-- 💻 Source code: `https://github.com/<username>/<repo>`
+- 🌐 Website: [https://dungpython.github.io/xe-dao-sai-gon/](https://dungpython.github.io/xe-dao-sai-gon/)
+- 💻 Source code: [https://github.com/dungpython/xe-dao-sai-gon](https://github.com/dungpython/xe-dao-sai-gon)
 
 ## Tính năng
 
