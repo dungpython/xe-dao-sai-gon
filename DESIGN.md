@@ -87,7 +87,13 @@ Góc phải dưới, xếp dọc: tròn 52px **Zalo** (xanh `--zalo`) và **Gọ
 Góc phải trên (mobile: trên cùng giữa), tự ẩn sau 3,5 giây, có nút ×. Màu: thành công `--success`, lỗi `--danger`, thông tin `--secondary`.
 
 ### 5.9 Modal
-Lớp phủ đen 50%, hộp trắng bo 16px, tối đa 480px. Đóng bằng nút ×, phím Esc, bấm ra ngoài. Dùng cho: đặt xe thành công, đổi ngày, xác nhận huỷ.
+Lớp phủ đen 50%, hộp trắng bo 16px, tối đa 480px. Đóng bằng nút ×, phím Esc, bấm ra ngoài. Dùng cho: đặt xe thành công, đổi ngày, xác nhận huỷ, thanh toán chuyển khoản.
+
+### 5.11 Khối chuyển khoản (thanh toán mô phỏng)
+Thẻ trắng viền `--border`, bo 16px:
+- Trên: ảnh **mã VietQR** rộng 220px (mobile 200px), bo 12px + dòng phụ "Mở app ngân hàng → Quét mã QR". Ảnh lỗi → bỏ hẳn khối ảnh, chỉ giữ thông tin chữ.
+- Danh sách 2 cột (nhãn `--text-muted` trái, giá trị phải, ngăn bằng gạch đứt): Ngân hàng · Số tài khoản · Chủ tài khoản · Số tiền (màu `--primary`) · Nội dung CK (= mã đơn). Số tài khoản, số tiền, nội dung có nút viên thuốc viền cam "Sao chép" → toast "Đã sao chép: …".
+- Dưới: hộp cảnh báo nền vàng nhạt (từ `--accent`) "⚠️ Tài khoản demo phục vụ đồ án – vui lòng không chuyển tiền thật. Tụi mình sẽ xác nhận thanh toán trong ít phút."
 
 ### 5.10 Trạng thái
 - **Đang tải**: khung xương (skeleton) xám nhấp nháy thay cho thẻ xe.
@@ -125,9 +131,9 @@ Thứ tự section (nền xen kẽ trắng / `--bg-soft`):
 ### 6.4 Chi tiết xe – `xe-chi-tiet.html?slug=...`
 - Breadcrumb `Trang chủ / Thuê xe / Honda Vision`.
 - 2 cột: trái ảnh lớn vuông; phải tên xe, nhãn loại, giá, bảng thông số (Hãng, Dung tích, Hộp số, Số chỗ, Bằng lái), mô tả, "Phù hợp với", danh sách "Đã bao gồm: 2 mũ bảo hiểm, áo mưa, khoá chống trộm".
-- **Form đặt xe `#dat-xe`** (thẻ nổi, desktop dính khi cuộn): Ngày nhận* · Ngày trả* · Số xe (1–5)* · Hình thức nhận xe* (radio 3 lựa chọn, kèm phí) · Địa chỉ giao (chỉ hiện khi chọn giao xe)* · Họ tên* · SĐT* · Email · Ghi chú.
+- **Form đặt xe `#dat-xe`** (thẻ nổi, desktop dính khi cuộn): Ngày nhận* · Ngày trả* · Số xe (1–5)* · Hình thức nhận xe* (radio 3 lựa chọn, kèm phí) · Địa chỉ giao (chỉ hiện khi chọn giao xe)* · Họ tên* · SĐT* · Email · Ghi chú · **Phương thức thanh toán*** (radio cùng kiểu "Hình thức nhận xe": "Tiền mặt khi nhận xe" – mặc định · "Chuyển khoản (quét mã QR)"; chữ phụ bên phải ẩn trên mobile).
 - **Ô tính tiền** cập nhật ngay: `150.000đ × 3 ngày × 1 xe` · Ưu đãi · Phí giao · **Tổng cộng** (to, màu cam).
-- Nút "Xác nhận đặt xe" (loading khi gửi). Thành công → modal: icon ✓, "Đặt xe thành công!", **mã đơn** to + nút copy, tổng tiền, nút "Xem đơn của tôi" → `don-thue.html`.
+- Nút "Xác nhận đặt xe" (loading khi gửi); dòng chú thích dưới nút đổi theo phương thức thanh toán. Thành công → modal: icon ✓, "Đặt xe thành công!", **mã đơn** to + nút copy, tóm tắt (có dòng "Thanh toán"), tổng tiền; nếu chọn chuyển khoản thêm tiêu đề "Chuyển khoản để hoàn tất" + **khối chuyển khoản (5.11)**; nút "Xem đơn của tôi" → `don-thue.html`.
 - Dưới cùng: "Xe cùng loại" (tối đa 4 thẻ).
 - Slug không tồn tại → trạng thái trống "Không tìm thấy xe" + nút về Danh sách xe.
 
@@ -135,7 +141,9 @@ Thứ tự section (nền xen kẽ trắng / `--bg-soft`):
 - Banner nhỏ + breadcrumb.
 - Thẻ tra cứu: SĐT* + Mã đơn* + nút "Tra cứu".
 - Mục "Đơn đã đặt trên thiết bị này" (từ localStorage) tự tải khi mở trang.
-- **Thẻ đơn**: ảnh xe nhỏ, tên xe, mã đơn, ngày nhận → ngày trả (số ngày), số xe, hình thức nhận, tổng tiền, nhãn trạng thái ("Chờ xác nhận" vàng / "Đã xác nhận" xanh). Nút: "Đổi ngày" (phụ) · "Huỷ đơn" (đỏ). Đơn đã qua ngày nhận: ẩn 2 nút, hiện "Liên hệ hotline để thay đổi".
+- **Thẻ đơn**: ảnh xe nhỏ, tên xe, mã đơn, ngày nhận → ngày trả (số ngày), số xe, hình thức nhận, **phương thức thanh toán**, tổng tiền, 2 nhãn: trạng thái đơn ("Chờ xác nhận" vàng / "Đã xác nhận" xanh) + trạng thái thanh toán ("Chưa thanh toán" vàng / "Đã thanh toán" xanh). Nút: "💳 Thanh toán" (chính, chỉ với đơn chuyển khoản chưa thanh toán → mở modal chứa khối chuyển khoản 5.11) · "Đổi ngày" (phụ) · "Huỷ đơn" (đỏ).
+  - Đơn **đã thanh toán**: ẩn Đổi ngày / Huỷ đơn, hiện dòng nền xanh nhạt "Đơn đã thanh toán – gọi hotline để thay đổi".
+  - Đơn đã qua ngày nhận: ẩn 2 nút, hiện "Liên hệ hotline để thay đổi".
 - Modal đổi ngày: 2 ô ngày + tiền mới xem trước + "Lưu thay đổi".
 - Modal huỷ: "Bạn chắc chắn muốn huỷ đơn XD…? Thao tác không thể hoàn tác." + "Giữ đơn" / "Đồng ý huỷ".
 - Không có đơn: "Bạn chưa có đơn thuê nào" + nút "Thuê xe ngay".

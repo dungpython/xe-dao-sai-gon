@@ -24,6 +24,16 @@ const STATUS_LABELS = {
   confirmed: 'Đã xác nhận'
 };
 
+const PAYMENT_METHODS = {
+  cash: { label: 'Tiền mặt khi nhận xe', hint: 'Trả khi nhận xe' },
+  transfer: { label: 'Chuyển khoản (quét mã QR)', hint: 'Quét mã VietQR' }
+};
+
+const PAYMENT_STATUS_LABELS = {
+  unpaid: 'Chưa thanh toán',
+  paid: 'Đã thanh toán'
+};
+
 const STORAGE_KEY_BOOKINGS = 'xds_my_bookings';
 const PLACEHOLDER_IMG = './images/xe/placeholder.svg';
 
@@ -417,19 +427,117 @@ function renderSkeletonCards(n = 6) {
   return one.repeat(n);
 }
 
+/* ---------- Thanh toán MÔ PHỎNG bằng VietQR (không có tiền thật) ---------- */
+const _BANK_NAMES = { MB: 'MB Bank (Ngân hàng Quân đội)' };
+
+function _bankConfig() {
+  const C = (typeof CONFIG !== 'undefined' && CONFIG) || {};
+  return {
+    id: C.BANK_ID || 'MB',
+    account: C.BANK_ACCOUNT || '0000000000',
+    name: C.BANK_ACCOUNT_NAME || 'XE DAO SAI GON DEMO'
+  };
+}
+
+/** Link ảnh VietQR: số tiền + nội dung chuyển khoản (= mã đơn) điền sẵn */
+function buildVietQRUrl(amount, bookingCode) {
+  const b = _bankConfig();
+  const e = encodeURIComponent;
+  return `https://img.vietqr.io/image/${e(b.id)}-${e(b.account)}-compact2.png` +
+    `?amount=${e(Math.round(Number(amount) || 0))}&addInfo=${e(bookingCode || '')}&accountName=${e(b.name)}`;
+}
+
+/** Ảnh QR lỗi → bỏ khối ảnh, chỉ còn thông tin chữ */
+function qrFallback(img) {
+  const wrap = img && img.closest('.pay-box__qr');
+  if (wrap) wrap.remove();
+}
+
+/**
+ * HTML khối chuyển khoản: QR + ngân hàng, số tài khoản, số tiền, nội dung (mã đơn) + nút sao chép.
+ * Gắn sự kiện sao chép bằng bindCopyButtons(phần tử cha).
+ */
+function paymentInfoHTML({ code, total }) {
+  const b = _bankConfig();
+  const amount = Math.round(Number(total) || 0);
+  const copyBtn = (value, label) =>
+    `<button type="button" class="pay-box__copy" data-copy="${escapeHTML(value)}" aria-label="Sao chép ${escapeHTML(label)}">Sao chép</button>`;
+
+  return `
+    <div class="pay-box">
+      <div class="pay-box__qr">
+        <img src="${escapeHTML(buildVietQRUrl(amount, code))}" alt="Mã QR chuyển khoản ${formatVND(amount)} cho đơn ${escapeHTML(code)}"
+             width="240" height="288" onerror="qrFallback(this)">
+        <span class="pay-box__qr-hint">Mở app ngân hàng → Quét mã QR</span>
+      </div>
+      <dl class="pay-box__info">
+        <div><dt>Ngân hàng</dt><dd>${escapeHTML(_BANK_NAMES[b.id] || b.id)}</dd></div>
+        <div><dt>Số tài khoản</dt><dd><strong>${escapeHTML(b.account)}</strong>${copyBtn(b.account, 'số tài khoản')}</dd></div>
+        <div><dt>Chủ tài khoản</dt><dd>${escapeHTML(b.name)}</dd></div>
+        <div><dt>Số tiền</dt><dd><strong class="pay-box__amount">${formatVND(amount)}</strong>${copyBtn(String(amount), 'số tiền')}</dd></div>
+        <div><dt>Nội dung CK</dt><dd><strong>${escapeHTML(code)}</strong>${copyBtn(code, 'nội dung chuyển khoản')}</dd></div>
+      </dl>
+      <p class="pay-box__note" role="note">⚠️ Tài khoản demo phục vụ đồ án – vui lòng không chuyển tiền thật. Tụi mình sẽ xác nhận thanh toán trong ít phút.</p>
+    </div>`;
+}
+
+/** Mọi nút [data-copy] bên trong root → sao chép giá trị + toast */
+function bindCopyButtons(root) {
+  if (!root) return;
+  root.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copy]');
+    if (btn) copyText(btn.dataset.copy);
+  });
+}
+
+/** Modal thanh toán cho 1 đơn chuyển khoản chưa thanh toán (trang Đơn thuê) */
+function openPaymentModal({ code, total }) {
+  const modal = openModal({
+    title: 'Thanh toán chuyển khoản',
+    content: `
+      <p class="pay-modal__intro">Đơn <strong>${escapeHTML(code)}</strong> · Tổng tiền <strong>${formatVND(total)}</strong></p>
+      ${paymentInfoHTML({ code, total })}
+      <div class="modal__actions">
+        <button type="button" class="btn btn--primary" data-modal-close>Đã hiểu</button>
+      </div>`
+  });
+  bindCopyButtons(modal);
+  return modal;
+}
+
 /* ---------- Khác ---------- */
 function debounce(fn, wait = 300) {
   let t;
   return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
 }
 
+/** Cách cũ: chọn chữ trong ô ẩn rồi execCommand('copy') – chạy được khi Clipboard API bị chặn */
+function _legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+  // Đặt trong modal đang mở (nếu có) để không bị "bẫy focus" của modal chặn
+  (document.querySelector('.modal.is-open') || document.body).appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+
 async function copyText(text) {
+  const value = String(text ?? '');
+  let ok = false;
   try {
-    await navigator.clipboard.writeText(text);
-    toast('Đã sao chép: ' + text, 'success');
-    return true;
-  } catch (e) {
-    toast('Không sao chép được, bạn vui lòng chép thủ công nhé.', 'error');
-    return false;
-  }
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) ok = _legacyCopy(value);
+
+  if (ok) toast('Đã sao chép: ' + value, 'success');
+  else toast('Không sao chép được, bạn vui lòng chép thủ công nhé.', 'error');
+  return ok;
 }

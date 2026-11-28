@@ -112,9 +112,10 @@ async function getRelatedBikes(category, excludeSlug, limit = 4) {
 /**
  * INSERT – tạo đơn.
  * booking = { motorbikeId, name, phone, email, pickupDate, returnDate,
- *             deliveryOption, deliveryAddress, quantity, note }
+ *             deliveryOption, deliveryAddress, quantity, note, paymentMethod }
  * Ngày dạng 'yyyy-mm-dd' (dùng toISODate trong utils.js).
- * data = { booking_code, days, subtotal, discount, delivery_fee, total }
+ * paymentMethod: 'cash' (mặc định) | 'transfer'
+ * data = { booking_code, days, subtotal, discount, delivery_fee, total, payment_method, payment_status }
  */
 async function createBooking(booking) {
   const b = booking || {};
@@ -129,7 +130,8 @@ async function createBooking(booking) {
     p_delivery_option: b.deliveryOption || 'store',
     p_delivery_address: isStore ? null : (String(b.deliveryAddress || '').trim() || null),
     p_quantity: Number(b.quantity) || 1,
-    p_note: String(b.note || '').trim() || null
+    p_note: String(b.note || '').trim() || null,
+    p_payment_method: b.paymentMethod === 'transfer' ? 'transfer' : 'cash'
   }));
 }
 

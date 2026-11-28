@@ -30,6 +30,8 @@
     phone: $('bk-phone'),
     email: $('bk-email'),
     note: $('bk-note'),
+    payment: $('bk-payment'),
+    payNote: $('bk-pay-note'),
     priceBox: $('price-box'),
     submit: $('bk-submit'),
     relatedSection: $('related-section'),
@@ -53,6 +55,10 @@
     return checked ? checked.value : 'store';
   };
   const getQty = () => Number(els.qty.value);
+  const getPayment = () => {
+    const checked = els.payment.querySelector('input[name="payment"]:checked');
+    return checked && checked.value === 'transfer' ? 'transfer' : 'cash';
+  };
 
   function setFieldError(input, message) {
     const group = input.closest('.form-group');
@@ -283,6 +289,22 @@
       </label>`).join('');
   }
 
+  function renderPaymentOptions() {
+    els.payment.innerHTML = Object.entries(PAYMENT_METHODS).map(([value, opt], i) => `
+      <label class="delivery-option">
+        <input type="radio" name="payment" value="${value}" ${i === 0 ? 'checked' : ''}>
+        <span class="delivery-option__label">${escapeHTML(opt.label)}</span>
+        <span class="delivery-option__hint">${escapeHTML(opt.hint)}</span>
+      </label>`).join('');
+  }
+
+  /** Dòng ghi chú dưới nút đặt xe đổi theo phương thức thanh toán */
+  function updatePayNote() {
+    els.payNote.textContent = getPayment() === 'transfer'
+      ? 'Đặt xong, tụi mình hiện mã QR để bạn chuyển khoản (tài khoản demo – không chuyển tiền thật). Số tiền trên là tạm tính, hệ thống sẽ xác nhận lại khi lưu đơn.'
+      : 'Chưa cần thanh toán – bạn trả tiền mặt khi nhận xe. Số tiền trên là tạm tính, hệ thống sẽ xác nhận lại khi lưu đơn.';
+  }
+
   /** Ngày từ URL (nếu hợp lệ), ngược lại: nhận ngày mai, trả ngày kia */
   function prefillDates() {
     const today = todayISO();
@@ -371,6 +393,9 @@
       if (getDelivery() !== 'store') els.address.focus();
     });
 
+    // Phương thức thanh toán
+    els.payment.addEventListener('change', updatePayNote);
+
     els.form.addEventListener('submit', onSubmit);
   }
 
@@ -399,7 +424,8 @@
       deliveryOption: delivery,
       deliveryAddress: delivery === 'store' ? '' : els.address.value.trim(),
       quantity: getQty(),
-      note: els.note.value.trim()
+      note: els.note.value.trim(),
+      paymentMethod: getPayment()
     };
 
     try {
@@ -427,6 +453,8 @@
   function showSuccess(data, booking) {
     const code = String(data.booking_code);
     const days = data.days ?? diffDays(booking.pickupDate, booking.returnDate);
+    const method = data.payment_method || booking.paymentMethod || 'cash';
+    const isTransfer = method === 'transfer';
     const modal = openModal({
       content: `
         <div class="success">
@@ -435,23 +463,29 @@
           <p class="text-muted">Mã đơn của bạn</p>
           <div class="success__code">
             <strong id="success-code">${escapeHTML(code)}</strong>
-            <button type="button" class="btn btn--outline btn--sm" data-copy>Sao chép</button>
+            <button type="button" class="btn btn--outline btn--sm" data-copy="${escapeHTML(code)}">Sao chép</button>
           </div>
           <dl class="success__summary">
             <div><dt>Xe</dt><dd>${escapeHTML(state.bike.name)} × ${booking.quantity}</dd></div>
             <div><dt>Thời gian</dt><dd>${formatDate(booking.pickupDate)} → ${formatDate(booking.returnDate)} (${days} ngày)</dd></div>
             <div><dt>Nhận xe</dt><dd>${escapeHTML(DELIVERY_OPTIONS[booking.deliveryOption].label)}</dd></div>
+            <div><dt>Thanh toán</dt><dd>${escapeHTML(PAYMENT_METHODS[method].label)}</dd></div>
             ${data.discount ? `<div><dt>Ưu đãi</dt><dd>−${formatVND(data.discount)}</dd></div>` : ''}
             <div class="success__total"><dt>Tổng tiền</dt><dd>${formatVND(data.total)}</dd></div>
           </dl>
-          <p class="text-small text-muted">Tụi mình sẽ gọi xác nhận trong ít phút. Mã đơn đã được lưu trên thiết bị này – bạn có thể tra cứu, đổi ngày hoặc huỷ ở trang Đơn thuê.</p>
+          ${isTransfer ? `
+            <h3 class="success__pay-title">Chuyển khoản để hoàn tất</h3>
+            ${paymentInfoHTML({ code, total: data.total })}` : ''}
+          <p class="text-small text-muted">${isTransfer
+            ? 'Mã đơn đã được lưu trên thiết bị này – bạn có thể mở lại mã QR, tra cứu, đổi ngày hoặc huỷ ở trang Đơn thuê.'
+            : 'Tụi mình sẽ gọi xác nhận trong ít phút. Mã đơn đã được lưu trên thiết bị này – bạn có thể tra cứu, đổi ngày hoặc huỷ ở trang Đơn thuê.'}</p>
           <div class="modal__actions">
             <a class="btn btn--ghost" href="./xe.html">Thuê thêm xe</a>
             <a class="btn btn--primary" href="./don-thue.html">Xem đơn của tôi</a>
           </div>
         </div>`
     });
-    modal.querySelector('[data-copy]').addEventListener('click', () => copyText(code));
+    bindCopyButtons(modal);   // nút sao chép mã đơn + số tài khoản / số tiền / nội dung CK
   }
 
   /* =========================================================
@@ -508,6 +542,8 @@
   function init() {
     if (!els.form) return;
     renderDeliveryOptions();
+    renderPaymentOptions();
+    updatePayNote();
     prefillDates();
     setQty(1);
     toggleAddress();

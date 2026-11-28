@@ -123,11 +123,16 @@
                   <textarea id="bk-note" name="note" class="form-control" maxlength="500" rows="2" placeholder="VD: giao lúc 8h sáng, cần thêm mũ trẻ em…"></textarea>
                 </div>
 
+                <fieldset class="form-group delivery-group">
+                  <legend class="form-label">Phương thức thanh toán<span class="req">*</span></legend>
+                  <div class="delivery-options" id="bk-payment"></div>
+                </fieldset>
+
                 <!-- Ô tính tiền -->
                 <div class="price-box" id="price-box" aria-live="polite"></div>
 
                 <button type="submit" class="btn btn--primary btn--block btn--lg" id="bk-submit">Xác nhận đặt xe</button>
-                <p class="booking-card__note">Chưa cần thanh toán – bạn trả tiền khi nhận xe. Số tiền trên là tạm tính, hệ thống sẽ xác nhận lại khi lưu đơn.</p>
+                <p class="booking-card__note" id="bk-pay-note">Chưa cần thanh toán – bạn trả tiền mặt khi nhận xe. Số tiền trên là tạm tính, hệ thống sẽ xác nhận lại khi lưu đơn.</p>
               </fieldset>
             </form>
           </aside>

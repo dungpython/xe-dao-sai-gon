@@ -50,6 +50,7 @@
 | F13 | FAQ dạng accordion, thủ tục & chính sách | Trang chủ / Về chúng tôi | – | Should |
 | F14 | Đánh giá khách hàng (dữ liệu tĩnh trong JS) | Trang chủ | – | Should |
 | F15 | Trang Admin tự làm | – | – | Won't (dùng Supabase Table Editor) |
+| F16 | **Thanh toán mô phỏng**: chọn "Tiền mặt khi nhận xe" hoặc "Chuyển khoản (quét mã QR)" khi đặt xe; chuyển khoản → hiện mã VietQR (số tiền + nội dung = mã đơn); trang Đơn thuê hiện trạng thái thanh toán, nút "Thanh toán" mở lại QR | Chi tiết xe + Đơn thuê | INSERT (`p_payment_method`), SELECT | Should |
 
 ### Quy tắc nghiệp vụ (logic)
 
@@ -60,13 +61,14 @@
 - **Phí giao xe** (1 lần/đơn): Nhận tại tiệm 0đ · Giao nội thành bán kính 5km 30.000đ · Giao sân bay Tân Sơn Nhất 100.000đ. Nếu chọn giao xe thì bắt buộc nhập địa chỉ.
 - **Tổng tiền** = tiền thuê − ưu đãi + phí giao xe. Hiển thị dạng `150.000đ`.
 - Số điện thoại: 10 chữ số, bắt đầu bằng 0. Họ tên ≥ 2 ký tự. Email không bắt buộc.
-- Chỉ được đổi ngày/huỷ khi **chưa qua ngày nhận xe**.
+- Chỉ được đổi ngày/huỷ khi **chưa qua ngày nhận xe** và **chưa thanh toán** (đơn đã thanh toán phải gọi hotline để đổi / huỷ và hoàn tiền).
+- **Thanh toán**: mặc định tiền mặt khi nhận xe. Chuyển khoản dùng mã VietQR tới **tài khoản demo** (không nhận tiền thật); nội dung chuyển khoản = mã đơn. Đơn mới luôn "Chưa thanh toán"; admin đổi sang "Đã thanh toán" trong Supabase Table Editor.
 - Mã đơn dạng `XD261128-A1B2`, do database sinh ra.
 - Giá được **database tính lại** khi lưu; số tiền ở trình duyệt chỉ để xem trước.
 
 ## 5. Non-Goals (ngoài phạm vi phiên bản này)
 
-- Không thanh toán online thật (khách trả tiền khi nhận xe).
+- Thanh toán mô phỏng, không kết nối cổng thanh toán thật (mã VietQR trỏ tới tài khoản demo; trạng thái "Đã thanh toán" do admin cập nhật thủ công).
 - Không đăng ký/đăng nhập tài khoản khách hàng.
 - Không kiểm tra xe còn trống theo ngày (tồn kho theo lịch).
 - Không đa ngôn ngữ (chỉ tiếng Việt).

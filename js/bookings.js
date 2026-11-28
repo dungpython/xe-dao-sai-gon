@@ -28,6 +28,9 @@
   const normalizeCode = (v) => String(v || '').trim().toUpperCase();
   const findOrder = (code) => orders.find((o) => o.booking_code === code);
   const isLocked = (o) => String(o.pickup_date) < todayISO();   // DB: pickup_date < hôm nay → khoá
+  const isPaid = (o) => o.payment_status === 'paid';             // DB: đã thanh toán → không đổi/huỷ trên web
+  const payMethod = (o) => (o.payment_method === 'transfer' ? 'transfer' : 'cash');
+  const needsPayment = (o) => payMethod(o) === 'transfer' && !isPaid(o);
 
   /* =========================================================
      1. RENDER
@@ -41,12 +44,25 @@
     const deliveryText = (delivery ? delivery.label : o.delivery_option) +
       (o.delivery_address ? ` – ${o.delivery_address}` : '');
     const tel = C.PHONE || '0202123456';
+    const hotline = `<a href="tel:${escapeHTML(tel)}">${escapeHTML(C.PHONE_DISPLAY || tel)}</a>`;
+    const paid = isPaid(o);
+    const payChip = paid
+      ? '<span class="chip chip--confirmed">Đã thanh toán</span>'
+      : '<span class="chip chip--pending">Chưa thanh toán</span>';
+    const payBtn = needsPayment(o)
+      ? `<button type="button" class="btn btn--primary btn--sm" data-action="pay" data-code="${code}">💳 Thanh toán</button>`
+      : '';
 
-    const actions = isLocked(o)
-      ? `<p class="order-card__locked">Đơn đã qua ngày nhận xe. Liên hệ hotline
-           <a href="tel:${escapeHTML(tel)}">${escapeHTML(C.PHONE_DISPLAY || tel)}</a> để thay đổi.</p>`
-      : `<button type="button" class="btn btn--outline btn--sm" data-action="reschedule" data-code="${code}">📅 Đổi ngày</button>
+    let actions;
+    if (paid) {
+      actions = `<p class="order-card__locked order-card__locked--paid">Đơn đã thanh toán – gọi hotline ${hotline} để thay đổi.</p>`;
+    } else if (isLocked(o)) {
+      actions = `${payBtn}<p class="order-card__locked">Đơn đã qua ngày nhận xe. Liên hệ hotline ${hotline} để thay đổi.</p>`;
+    } else {
+      actions = `${payBtn}
+         <button type="button" class="btn btn--outline btn--sm" data-action="reschedule" data-code="${code}">📅 Đổi ngày</button>
          <button type="button" class="btn btn--danger btn--sm" data-action="cancel" data-code="${code}">Huỷ đơn</button>`;
+    }
 
     return `
       <article class="order-card" data-code="${code}">
@@ -57,13 +73,14 @@
         <div class="order-card__body">
           <div class="order-card__head">
             <h3 class="order-card__name">${escapeHTML(o.motorbike_name)}</h3>
-            ${statusChip}
+            <div class="order-card__chips">${statusChip}${payChip}</div>
           </div>
           <p class="order-card__code">Mã đơn: <strong>${code}</strong></p>
           <dl class="order-card__details">
             <div class="order-card__time"><dt>Thời gian</dt><dd>${formatDate(o.pickup_date)} → ${formatDate(o.return_date)} (${escapeHTML(o.days)} ngày)</dd></div>
             <div><dt>Số xe</dt><dd>${escapeHTML(o.quantity)} xe</dd></div>
             <div><dt>Nhận xe</dt><dd>${escapeHTML(deliveryText)}</dd></div>
+            <div><dt>Thanh toán</dt><dd>${escapeHTML(PAYMENT_METHODS[payMethod(o)].label)}</dd></div>
             <div><dt>Người đặt</dt><dd>${escapeHTML(o.customer_name)} · ${escapeHTML(maskPhone(o.phone))}</dd></div>
             <div class="order-card__total"><dt>Tổng tiền</dt><dd>${formatVND(o.total)}</dd></div>
             ${o.discount ? `<div><dt>Đã giảm</dt><dd>${formatVND(o.discount)}</dd></div>` : ''}
@@ -221,6 +238,7 @@
   function openReschedule(code) {
     const o = findOrder(code);
     if (!o) return;
+    if (isPaid(o)) { toast('Đơn đã thanh toán, vui lòng gọi hotline để đổi ngày.', 'error'); return; }
     if (isLocked(o)) { toast('Đơn đã qua ngày nhận xe, vui lòng gọi hotline để được hỗ trợ.', 'error'); return; }
 
     const today = todayISO();
@@ -362,6 +380,7 @@
   function openCancel(code) {
     const o = findOrder(code);
     if (!o) return;
+    if (isPaid(o)) { toast('Đơn đã thanh toán, vui lòng gọi hotline để huỷ và hoàn tiền.', 'error'); return; }
     if (isLocked(o)) { toast('Đơn đã qua ngày nhận xe, không thể huỷ trên web.', 'error'); return; }
 
     const modal = openModal({
@@ -408,7 +427,10 @@
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
       const { action, code } = btn.dataset;
-      if (action === 'reschedule') openReschedule(code);
+      if (action === 'pay') {
+        const o = findOrder(code);
+        if (o && needsPayment(o)) openPaymentModal({ code: o.booking_code, total: o.total });
+      } else if (action === 'reschedule') openReschedule(code);
       else if (action === 'cancel') openCancel(code);
       else if (action === 'retry') loadSaved();
     });

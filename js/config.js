@@ -26,5 +26,10 @@ const CONFIG = {
   MAP_LINK_URL: 'https://www.google.com/maps/search/?api=1&query=68+Phan+Huy+%C3%8Dch+T%C3%A2n+S%C6%A1n+TP.HCM',
   FACEBOOK_URL: 'https://www.facebook.com/',
   INSTAGRAM_URL: 'https://www.instagram.com/',
-  TIKTOK_URL: 'https://www.tiktok.com/'
+  TIKTOK_URL: 'https://www.tiktok.com/',
+
+  // Thanh toán MÔ PHỎNG bằng mã VietQR (tài khoản demo – không nhận tiền thật)
+  BANK_ID: 'MB',
+  BANK_ACCOUNT: '0000000000',
+  BANK_ACCOUNT_NAME: 'XE DAO SAI GON DEMO'
 };

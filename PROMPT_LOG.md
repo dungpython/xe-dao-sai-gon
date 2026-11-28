@@ -223,6 +223,27 @@ _(Lần đầu bị gián đoạn, tôi gửi lại prompt kèm "Try again".)_
 
 **Kết quả:** Claude bổ sung phần Cloudflare (Prompt 20), kết quả Prompt 3–4 vào PROMPT_LOG.md; soạn báo cáo `BaiLam_VuTienDung.docx` / `.pdf` gồm mô tả dự án, các trang (kèm ảnh chụp giao diện), chức năng, các file .md, thứ tự prompt và kết quả; hướng dẫn đưa báo cáo lên GitHub.
 
+### Prompt 23 – Đưa báo cáo lên GitHub (Claude Code)
+> Tôi đã thêm file word báo cáo BaiLam_VuTienDung vào thư mục gốc và cập nhật PROMPT_LOG.md. Hãy thêm vào README.md một dòng "📄 Báo cáo: BaiLam_VuTienDung" (có link đến file), rồi commit với message "Thêm báo cáo đồ án và cập nhật PROMPT_LOG" và push lên GitHub.
+
+**Kết quả:** Trước khi push, quét nội dung file Word và phần sửa của PROMPT_LOG: không có key / token / email. Thêm dòng báo cáo vào `README.md` → commit `15fa7ef` và push; file tải được từ repo.
+
+### Prompt 24 – Thêm link Cloudflare vào README
+> thêm luôn cho hoàn chỉnh và push lên github thay đổi luôn nhé
+
+**Kết quả:** Kiểm tra `https://xe-dao-sai-gon.pages.dev/` trả về 200 và đúng website. `README.md` có đủ 4 link (GitHub Pages, Cloudflare Pages, Source code, Báo cáo), mục Công nghệ thêm Cloudflare Pages → commit `3bdd108` và push. Sau đó tôi tự xoá 2 đơn test còn sót (SĐT 0900000001) trong Supabase Table Editor.
+
+### Prompt 25 – Thanh toán mô phỏng (VietQR)
+_(Trước đó tôi tự chạy `database/payment_update.sql` trên Supabase: thêm cột `payment_method`, `payment_status`; `create_booking` nhận `p_payment_method`; `get_my_bookings` trả thêm 2 cột; đơn đã thanh toán không đổi ngày / huỷ được.)_
+> Hãy làm tính năng THANH TOÁN MÔ PHỎNG (không có tiền thật): 1. config.js thêm BANK_ID 'MB', BANK_ACCOUNT '0000000000', BANK_ACCOUNT_NAME 'XE DAO SAI GON DEMO'. 2. Form đặt xe thêm "Phương thức thanh toán" (Tiền mặt khi nhận xe – mặc định / Chuyển khoản (quét mã QR)); api.js gửi thêm p_payment_method. 3. Modal đặt xe thành công: chuyển khoản thì hiện mã QR từ img.vietqr.io (encodeURIComponent) + ngân hàng, số tài khoản, số tiền, nội dung = mã đơn, nút sao chép; ảnh QR lỗi thì chỉ hiện chữ; ghi rõ "Tài khoản demo phục vụ đồ án – vui lòng không chuyển tiền thật…". 4. Trang Đơn thuê: phương thức + nhãn "Chưa thanh toán" (vàng) / "Đã thanh toán" (xanh); đơn chuyển khoản chưa thanh toán có nút "Thanh toán" mở modal QR; đơn đã thanh toán ẩn Đổi ngày/Huỷ đơn, hiện "Đơn đã thanh toán – gọi hotline để thay đổi". 5. Giao diện theo DESIGN.md; cập nhật PRD.md, DATA.md, DESIGN.md, PROMPT_LOG.md. 6. Test tiền mặt, chuyển khoản, đổi paid trong Supabase, mobile, Console; xong commit và push.
+
+**Kết quả:**
+- Kiểm tra DB trước khi code: tạo thử đơn `transfer` qua RPC → trả về `payment_method/payment_status` đúng; phương thức sai bị từ chối ("Phương thức thanh toán không hợp lệ"); huỷ ngay đơn thử.
+- Sửa: `js/config.js` (3 biến ngân hàng demo), `js/api.js` (`p_payment_method`), `js/utils.js` (`PAYMENT_METHODS`, `PAYMENT_STATUS_LABELS`, `buildVietQRUrl`, `paymentInfoHTML`, `qrFallback`, `bindCopyButtons`, `openPaymentModal` – dùng chung cho 2 trang), `xe-chi-tiet.html` + `js/bike-detail.js` (radio thanh toán, chú thích dưới nút đổi theo lựa chọn, modal có QR), `js/bookings.js` (nhãn + phương thức, nút "💳 Thanh toán", khoá đơn đã thanh toán), `css/style.css` (mục 24), `PRD.md` (F16, quy tắc, Non-Goal mới), `DATA.md` (2 cột, tham số RPC, lỗi mới, link VietQR), `DESIGN.md` (5.9, 5.11 khối chuyển khoản, 6.4, 6.5).
+- Test: đặt tiền mặt → modal không có QR; đặt chuyển khoản → QR VietQR tải được, link đúng `MB-0000000000-compact2.png?amount=450000&addInfo=XD…&accountName=XE%20DAO%20SAI%20GON%20DEMO`; ảnh QR lỗi → còn đủ 5 dòng thông tin + cảnh báo; trang Đơn thuê hiện đúng nhãn và nút; trạng thái "paid" (giả lập dữ liệu trả về) → nhãn xanh, ẩn Đổi ngày/Huỷ, hiện dòng hotline; mobile 375px không tràn; Console sạch.
+- Lỗi gặp & cách sửa: nút "Sao chép" báo lỗi khi Clipboard API bị chặn (trang không có focus / trình duyệt cũ / http) → `copyText` thêm cách dự phòng `execCommand('copy')`.
+- Để lại 1 đơn chuyển khoản test (`XD261128-D877`, SĐT 0900000005) để tôi tự đổi `payment_status = paid` trong Supabase và kiểm tra.
+
 ---
 
 ## Tổng kết
@@ -234,5 +255,6 @@ _(Lần đầu bị gián đoạn, tôi gửi lại prompt kèm "Try again".)_
 | Source code | https://github.com/dungpython/xe-dao-sai-gon |
 | Số trang | 5 (Trang chủ, Về chúng tôi, Danh sách xe, Chi tiết xe, Đơn thuê) |
 | Thao tác DB | INSERT (đặt xe) · UPDATE (đổi ngày) · DELETE (huỷ đơn) · SELECT (xem xe, tra cứu) – qua 4 RPC + RLS |
+| Thanh toán | Mô phỏng: tiền mặt khi nhận xe hoặc chuyển khoản mã VietQR tới tài khoản demo; trạng thái "Đã thanh toán" do admin cập nhật |
 | Nhúng | Google Maps (About + footer), YouTube (Trang chủ) |
 | Lỗi đáng chú ý đã sửa | Ảnh .png ≠ .jpg trong DB; trùng tên hàm `getMyBookings`; `hidden` bị CSS ghi đè; focus modal; màu tự chế |

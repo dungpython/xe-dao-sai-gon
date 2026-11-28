@@ -1354,6 +1354,72 @@ main section[id] { scroll-margin-top: var(--header-h); }
   .contact-actions .btn { flex: 1 1 auto; }
 }
 
+/* ---------- 24. Thanh toán mô phỏng (VietQR) ---------- */
+.delivery-option__hint { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+
+.pay-box {
+  margin: 0 0 var(--sp-2);
+  padding: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  text-align: left;
+}
+.pay-box__qr {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  margin-bottom: var(--sp-2);
+}
+.pay-box__qr img {
+  width: 220px; max-width: 100%; height: auto;
+  border-radius: 12px; border: 1px solid var(--border);
+  background: var(--white);
+}
+.pay-box__qr-hint { font-size: 13px; color: var(--text-muted); }
+
+.pay-box__info { margin: 0; font-size: 15px; }
+.pay-box__info div {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 0; border-bottom: 1px dashed var(--border);
+}
+.pay-box__info div:last-child { border-bottom: 0; }
+.pay-box__info dt { color: var(--text-muted); flex-shrink: 0; }
+.pay-box__info dd {
+  margin: 0; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px;
+  text-align: right; overflow-wrap: anywhere;
+}
+.pay-box__amount { color: var(--primary); font-size: 18px; }
+.pay-box__copy {
+  min-height: 32px; padding: 4px 10px;
+  border: 1px solid var(--primary); border-radius: var(--radius-btn);
+  background: var(--bg); color: var(--primary);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.pay-box__copy:hover { background: var(--bg-soft); }
+.pay-box__note {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 22%, var(--white));
+  border: 1px solid var(--accent);
+  font-size: 13px; line-height: 1.5; color: var(--text);
+}
+
+.success__pay-title { font-size: 17px; color: var(--secondary); margin: var(--sp-2) 0 12px; text-align: left; }
+.pay-modal__intro { margin-bottom: var(--sp-2); color: var(--text-muted); }
+.pay-modal__intro strong { color: var(--text); }
+
+.order-card__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.order-card__locked--paid {
+  background: color-mix(in srgb, var(--success) 12%, var(--white));
+  color: color-mix(in srgb, var(--success) 65%, var(--text));
+}
+.order-card__actions .order-card__locked { flex: 1 1 100%; }
+
+@media (max-width: 767px) {
+  .pay-box { padding: 12px; }
+  .pay-box__qr img { width: 200px; }
+  .pay-box__info { font-size: 14px; }
+  .delivery-option__hint { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }

@@ -59,7 +59,11 @@ Nhãn hiển thị của `category`:
 | subtotal, discount, delivery_fee, total | int | VNĐ, do DB tính |
 | note | text null | |
 | status | text | `pending` (Chờ xác nhận) · `confirmed` (Đã xác nhận – admin đổi trong Table Editor) |
+| payment_method | text | `cash` (Tiền mặt khi nhận xe – mặc định) · `transfer` (Chuyển khoản QR) |
+| payment_status | text | `unpaid` (Chưa thanh toán – mặc định) · `paid` (Đã thanh toán – admin đổi trong Table Editor) |
 | created_at, updated_at | timestamptz | |
+
+> 2 cột `payment_*` được thêm bằng `database/payment_update.sql` (chạy sau `supabase_schema.sql`, không xoá dữ liệu cũ). Thanh toán là **mô phỏng**: mã VietQR trỏ tới tài khoản demo trong `js/config.js` (`BANK_ID`, `BANK_ACCOUNT`, `BANK_ACCOUNT_NAME`).
 
 ## 4. Bảo mật (RLS)
 
@@ -82,11 +86,13 @@ const { data, error } = await supabase.rpc('create_booking', {
   p_delivery_option: 'center',     // store | center | airport
   p_delivery_address: '12 Lê Lợi', // null nếu store
   p_quantity: 1,
-  p_note: null
+  p_note: null,
+  p_payment_method: 'transfer'     // cash (mặc định) | transfer
 });
-// data = { booking_code, days, subtotal, discount, delivery_fee, total }
+// data = { booking_code, days, subtotal, discount, delivery_fee, total,
+//          payment_method, payment_status }   // payment_status luôn 'unpaid' khi tạo
 ```
-Lỗi có thể gặp: `Xe không tồn tại hoặc đang tạm ngưng cho thuê` · `Vui lòng nhập họ tên (ít nhất 2 ký tự)` · `Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0` · `Ngày nhận xe không được ở quá khứ` · `Ngày trả xe phải sau ngày nhận xe` · `Thời gian thuê tối đa 30 ngày` · `Số lượng xe từ 1 đến 5` · `Vui lòng nhập địa chỉ giao xe`.
+Lỗi có thể gặp: `Xe không tồn tại hoặc đang tạm ngưng cho thuê` · `Vui lòng nhập họ tên (ít nhất 2 ký tự)` · `Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0` · `Ngày nhận xe không được ở quá khứ` · `Ngày trả xe phải sau ngày nhận xe` · `Thời gian thuê tối đa 30 ngày` · `Số lượng xe từ 1 đến 5` · `Vui lòng nhập địa chỉ giao xe` · `Phương thức thanh toán không hợp lệ`.
 
 ### 5.2 `get_my_bookings` – SELECT
 ```js
@@ -95,8 +101,8 @@ const { data } = await supabase.rpc('get_my_bookings', {
 });
 // data = [] hoặc [{ booking_code, customer_name, phone, email, pickup_date, return_date,
 //   days, quantity, delivery_option, delivery_address, subtotal, discount, delivery_fee,
-//   total, note, status, created_at, updated_at, motorbike_id, motorbike_name,
-//   motorbike_image, price_per_day }]
+//   total, note, status, payment_method, payment_status, created_at, updated_at,
+//   motorbike_id, motorbike_name, motorbike_image, price_per_day }]
 ```
 Mã đơn không phân biệt hoa/thường. Sai SĐT → mảng rỗng.
 
@@ -108,7 +114,7 @@ const { data, error } = await supabase.rpc('update_booking_dates', {
 });
 // data = { booking_code, days, subtotal, discount, delivery_fee, total }
 ```
-Lỗi thêm: `Không tìm thấy đơn thuê (...)` · `Đơn đã qua ngày nhận xe, vui lòng gọi hotline để được hỗ trợ`.
+Lỗi thêm: `Không tìm thấy đơn thuê (...)` · `Đơn đã thanh toán, vui lòng gọi hotline để đổi ngày` · `Đơn đã qua ngày nhận xe, vui lòng gọi hotline để được hỗ trợ`.
 
 ### 5.4 `cancel_booking` – DELETE
 ```js
@@ -117,6 +123,13 @@ const { data, error } = await supabase.rpc('cancel_booking', {
 });
 // data = { booking_code, deleted: true }
 ```
+Lỗi thêm: `Đơn đã thanh toán, vui lòng gọi hotline để huỷ và hoàn tiền` · `Đơn đã qua ngày nhận xe, không thể huỷ trên web`.
+
+### 5.6 Mã VietQR (thanh toán mô phỏng – ảnh tĩnh, không gọi API)
+```
+https://img.vietqr.io/image/{BANK_ID}-{BANK_ACCOUNT}-compact2.png?amount={total}&addInfo={booking_code}&accountName={BANK_ACCOUNT_NAME}
+```
+Mọi giá trị đều `encodeURIComponent`. Tạo bằng `buildVietQRUrl(total, code)` trong `js/utils.js`.
 
 ### 5.5 Đọc xe
 ```js
