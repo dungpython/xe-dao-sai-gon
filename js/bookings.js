@@ -40,7 +40,7 @@
     const delivery = DELIVERY_OPTIONS[o.delivery_option];
     const deliveryText = (delivery ? delivery.label : o.delivery_option) +
       (o.delivery_address ? ` – ${o.delivery_address}` : '');
-    const tel = C.PHONE || '0909123456';
+    const tel = C.PHONE || '0202123456';
 
     const actions = isLocked(o)
       ? `<p class="order-card__locked">Đơn đã qua ngày nhận xe. Liên hệ hotline

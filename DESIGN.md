@@ -46,7 +46,7 @@ Logo phải tương phản tốt trên nền trắng (header) và nền `--secon
 ## 5. Component dùng chung
 
 ### 5.1 Topbar (desktop)
-Nền `--secondary`, chữ trắng 14px: `🕗 7:00 – 21:00 mỗi ngày` · `✉ hello@xedaosaigon.vn` · bên phải `📞 0909 123 456`. Ẩn trên mobile.
+Nền `--secondary`, chữ trắng 14px: `🕗 7:00 – 21:00 mỗi ngày` · `✉ hello@xedaosaigon.vn` · bên phải `📞 0202 123 456`. Ẩn trên mobile.
 
 ### 5.2 Header (sticky)
 Nền trắng, bóng nhẹ khi cuộn. Trái: logo (cao 48px) + chữ "Xe Dạo Sài Gòn". Giữa: menu `Trang chủ · Thuê xe · Về chúng tôi · Đơn thuê`. Phải: nút cam **"Đặt xe ngay"** → `xe.html`.
@@ -56,9 +56,9 @@ Trang hiện tại: chữ màu `--primary` + gạch chân. Mobile: nút hamburge
 Nền `--secondary`, chữ trắng 85%. 4 cột (mobile xếp dọc):
 1. Logo + 1 câu giới thiệu + icon mạng xã hội.
 2. Liên kết: các trang chính.
-3. Liên hệ: địa chỉ **68 Bùi Viện, Phường Bến Thành, TP.HCM**, hotline, Zalo, email, giờ mở cửa.
+3. Liên hệ: địa chỉ **68 Phan Huy Ích, Phường Tân Sơn, TP.HCM**, hotline, Zalo, email, giờ mở cửa.
 4. Bản đồ Google Maps nhỏ (iframe cao 180px, bo góc).
-Dòng cuối: `© 2026 Xe Dạo Sài Gòn – Đồ án học tập.`
+Dòng cuối: `© 2026 Xe Dạo Sài Gòn – Đồ án học tập.` + dòng nhỏ: `Địa chỉ, số điện thoại và email là thông tin demo phục vụ đồ án học tập.`
 
 ### 5.4 Nút liên hệ nổi
 Góc phải dưới, xếp dọc: tròn 52px **Zalo** (xanh `--zalo`) và **Gọi** (cam, có hiệu ứng nhấp nháy vòng). Có tooltip khi hover. Trên mobile không che nút "Xác nhận đặt xe".
@@ -149,7 +149,8 @@ Thứ tự section (nền xen kẽ trắng / `--bg-soft`):
 
 ## 8. Nội dung mẫu cố định
 
-- Hotline/Zalo: `0909 123 456` (số demo) · Email: `hello@xedaosaigon.vn` (demo)
-- Địa chỉ: `68 Bùi Viện, Phường Bến Thành, TP.HCM` (demo)
-- Google Maps iframe: `https://www.google.com/maps?q=68+B%C3%B9i+Vi%E1%BB%87n+TP.HCM&output=embed`
+- Hotline/Zalo: `0202 123 456` (số demo) – link `tel:0202123456`, Zalo `https://zalo.me/0202123456` · Email: `hello@xedaosaigon.vn` (demo)
+- Địa chỉ: `68 Phan Huy Ích, Phường Tân Sơn, TP.HCM` (demo)
+- Google Maps iframe: `https://www.google.com/maps?q=68+Phan+Huy+%C3%8Dch+T%C3%A2n+S%C6%A1n+TP.HCM&output=embed`
+- Nút "Chỉ đường": `https://www.google.com/maps/search/?api=1&query=68+Phan+Huy+%C3%8Dch+T%C3%A2n+S%C6%A1n+TP.HCM`
 - YouTube: `https://www.youtube.com/embed/<VIDEO_ID>` – đặt `VIDEO_ID` trong `js/config.js`.

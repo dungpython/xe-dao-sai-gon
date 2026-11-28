@@ -42,7 +42,7 @@
      1. HERO
      ========================================================= */
   function initContactLinks() {
-    const phone = C.PHONE || '0909123456';
+    const phone = C.PHONE || '0202123456';
     const zalo = $('hero-zalo');
     const call = $('hero-call');
     const map = $('hero-map');

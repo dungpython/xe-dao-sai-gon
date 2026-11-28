@@ -16,14 +16,14 @@ const CONFIG = {
 
   // Thông tin liên hệ (dữ liệu demo)
   BRAND_NAME: 'Xe Dạo Sài Gòn',
-  PHONE: '0909123456',
-  PHONE_DISPLAY: '0909 123 456',
-  ZALO: '0909123456',
+  PHONE: '0202123456',
+  PHONE_DISPLAY: '0202 123 456',
+  ZALO: '0202123456',
   EMAIL: 'hello@xedaosaigon.vn',
-  ADDRESS: '68 Bùi Viện, Phường Bến Thành, TP.HCM',
+  ADDRESS: '68 Phan Huy Ích, Phường Tân Sơn, TP.HCM',
   OPEN_HOURS: '7:00 – 21:00 mỗi ngày',
-  MAP_EMBED_URL: 'https://www.google.com/maps?q=68+B%C3%B9i+Vi%E1%BB%87n+TP.HCM&output=embed',
-  MAP_LINK_URL: 'https://www.google.com/maps/search/?api=1&query=68+B%C3%B9i+Vi%E1%BB%87n+TP.HCM',
+  MAP_EMBED_URL: 'https://www.google.com/maps?q=68+Phan+Huy+%C3%8Dch+T%C3%A2n+S%C6%A1n+TP.HCM&output=embed',
+  MAP_LINK_URL: 'https://www.google.com/maps/search/?api=1&query=68+Phan+Huy+%C3%8Dch+T%C3%A2n+S%C6%A1n+TP.HCM',
   FACEBOOK_URL: 'https://www.facebook.com/',
   INSTAGRAM_URL: 'https://www.instagram.com/',
   TIKTOK_URL: 'https://www.tiktok.com/'

@@ -16,7 +16,7 @@
   };
 
   function initContact() {
-    const phone = C.PHONE || '0909123456';
+    const phone = C.PHONE || '0202123456';
     const phoneText = C.PHONE_DISPLAY || phone;
 
     setLink('ct-address', C.MAP_LINK_URL, C.ADDRESS);

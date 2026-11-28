@@ -9,7 +9,7 @@
   const C = window.CONFIG || (typeof CONFIG !== 'undefined' ? CONFIG : {});
   const LOGO = './images/logo.png';
   const BRAND = C.BRAND_NAME || 'Xe Dạo Sài Gòn';
-  const PHONE = C.PHONE || '0909123456';
+  const PHONE = C.PHONE || '0202123456';
   const PHONE_DISPLAY = C.PHONE_DISPLAY || PHONE;
   const ZALO_URL = `https://zalo.me/${C.ZALO || PHONE}`;
   const TEL_URL = `tel:${PHONE}`;
@@ -123,7 +123,10 @@
           </div>
         </div>
 
-        <div class="container footer__bottom">© ${year} ${escapeHTML(BRAND)} – Đồ án học tập.</div>
+        <div class="container footer__bottom">
+          <p>© ${year} ${escapeHTML(BRAND)} – Đồ án học tập.</p>
+          <p class="footer__note">Địa chỉ, số điện thoại và email là thông tin demo phục vụ đồ án học tập.</p>
+        </div>
       </footer>`;
   }
 
