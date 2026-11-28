@@ -177,6 +177,8 @@
     return !msg;
   }
 
+  let closeLookupToast = null;
+
   async function onLookup(e) {
     e.preventDefault();
     if (els.submit.classList.contains('is-loading')) return;
@@ -185,6 +187,8 @@
     const okPhone = validateLookupField('lk-phone');
     const okCode = validateLookupField('lk-code');
     if (!okPhone || !okCode) {
+      if (closeLookupToast) closeLookupToast();   // không chồng nhiều toast giống nhau
+      closeLookupToast = toast('Bạn kiểm tra lại số điện thoại và mã đơn giúp tụi mình nhé.', 'error');
       (okPhone ? els.code : els.phone).focus();
       return;
     }
