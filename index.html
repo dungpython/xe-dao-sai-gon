@@ -15,17 +15,263 @@
   <div id="layout-header"></div>
 
   <main id="main">
-    <section class="section">
-      <div class="container">
-        <h1>Thuê xe máy dạo Sài Gòn – Giao xe tận nơi</h1>
-        <p class="text-muted">Tụi mình đang hoàn thiện trang chủ. Bạn có thể xem trước các trang khác nhé!</p>
-        <div class="placeholder-box">
-          <p>Nội dung Trang chủ (hero, thống kê, xe nổi bật, bảng giá, video, đánh giá, FAQ…) sẽ làm ở module M2.</p>
-          <a class="btn btn--primary" href="./xe.html">Xem danh sách xe</a>
-          <a class="btn btn--outline" href="./about.html">Về tụi mình</a>
+
+    <!-- 1. HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="hero__eyebrow">🛵 Thuê xe máy du lịch TP.HCM</span>
+          <h1 id="hero-title">Thuê xe máy dạo Sài Gòn – <span class="text-primary">Giao xe tận nơi</span></h1>
+          <p class="hero__lead">Xe đời mới, giá rõ ràng từ 120.000đ/ngày. Tụi mình giao xe tận khách sạn hay sân bay, thủ tục chỉ 5 phút để bạn tự do khám phá Sài Gòn.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--zalo" id="hero-zalo" href="https://zalo.me/0909123456" target="_blank" rel="noopener">💬 Chat Zalo</a>
+            <a class="btn btn--primary" id="hero-call" href="tel:0909123456">📞 Gọi ngay</a>
+            <a class="btn btn--outline" id="hero-map" href="https://www.google.com/maps/search/?api=1&amp;query=68+B%C3%B9i+Vi%E1%BB%87n+TP.HCM" target="_blank" rel="noopener">📍 Chỉ đường</a>
+          </div>
+
+          <!-- Form tìm xe nhanh -->
+          <form class="search-card" id="search-form" novalidate aria-label="Tìm xe nhanh">
+            <div class="search-card__grid">
+              <div class="form-group">
+                <label class="form-label" for="s-pickup">Ngày nhận</label>
+                <input type="date" id="s-pickup" name="pickup" class="form-control">
+                <span class="form-error" id="s-pickup-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-return">Ngày trả</label>
+                <input type="date" id="s-return" name="return" class="form-control">
+                <span class="form-error" id="s-return-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-category">Loại xe</label>
+                <select id="s-category" name="category" class="form-control">
+                  <option value="">Tất cả loại xe</option>
+                </select>
+              </div>
+              <div class="form-group search-card__submit">
+                <button type="submit" class="btn btn--primary btn--block btn--lg">🔍 Tìm xe</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="hero__media">
+          <div class="hero__frame">
+            <img src="./images/xe/honda-vision.jpg" alt="Xe tay ga Honda Vision cho thuê tại Sài Gòn" width="800" height="800" onerror="imgFallback(this)">
+          </div>
+          <div class="hero__badge hero__badge--top">⭐ 4.9/5 từ 500+ khách</div>
+          <div class="hero__badge hero__badge--bottom">🚚 Giao xe trong 30 phút</div>
         </div>
       </div>
     </section>
+
+    <!-- 2. THỐNG KÊ NHANH -->
+    <section class="stats-section" aria-label="Thống kê nhanh">
+      <div class="container">
+        <ul class="stats">
+          <li class="stat-card"><span class="stat-card__icon" aria-hidden="true">💰</span><strong id="stat-min-price">Từ 120.000đ</strong><span>mỗi ngày</span></li>
+          <li class="stat-card"><span class="stat-card__icon" aria-hidden="true">🛵</span><strong id="stat-bike-count">12+ dòng xe</strong><span>số, ga, côn, điện</span></li>
+          <li class="stat-card"><span class="stat-card__icon" aria-hidden="true">🚚</span><strong>Giao xe 30 phút</strong><span>nội thành &amp; sân bay</span></li>
+          <li class="stat-card"><span class="stat-card__icon" aria-hidden="true">🛟</span><strong>Hỗ trợ 24/7</strong><span>cứu hộ tận nơi</span></li>
+          <li class="stat-card"><span class="stat-card__icon" aria-hidden="true">⏱️</span><strong>Thủ tục 5 phút</strong><span>CCCD hoặc hộ chiếu</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. XE NỔI BẬT -->
+    <section class="section section--soft" id="xe-noi-bat" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured-title">Xe nổi bật được thuê nhiều</h2>
+          <p>Những mẫu xe khách du lịch chọn nhiều nhất – đời mới, bảo dưỡng định kỳ, sẵn sàng lăn bánh.</p>
+        </div>
+
+        <div class="tabs tabs--center" id="featured-tabs" role="tablist" aria-label="Lọc theo loại xe"></div>
+
+        <div class="bike-grid" id="featured-grid" role="tabpanel" aria-live="polite" aria-busy="true"></div>
+
+        <div class="text-center section-more">
+          <a class="btn btn--outline btn--lg" id="featured-more" href="./xe.html">Xem tất cả xe →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BẢNG GIÁ -->
+    <section class="section" id="bang-gia" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="pricing-title">Bảng giá thuê xe</h2>
+          <p>Giá tính theo ngày (24 giờ), đã gồm 2 mũ bảo hiểm và áo mưa. Không phí ẩn.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table pricing-table">
+            <thead>
+              <tr>
+                <th scope="col">Xe</th>
+                <th scope="col">Loại</th>
+                <th scope="col">Giá/ngày</th>
+                <th scope="col">Phù hợp với</th>
+              </tr>
+            </thead>
+            <tbody id="pricing-body">
+              <tr><td colspan="4" class="text-center text-muted">Đang tải bảng giá…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pricing-extra">
+          <div class="card info-card">
+            <h3>🚚 Phí giao xe</h3>
+            <ul class="info-list" id="delivery-list"></ul>
+          </div>
+          <div class="card info-card info-card--accent">
+            <h3>🎁 Ưu đãi</h3>
+            <ul class="info-list">
+              <li><span>Thuê từ 7 ngày</span><strong>Giảm 10%</strong></li>
+              <li><span>Thuê từ 3 xe</span><strong>Giảm 15%</strong></li>
+              <li class="info-list__note">Áp dụng 1 ưu đãi lớn nhất cho mỗi đơn.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VÌ SAO CHỌN TỤI MÌNH -->
+    <section class="section section--soft" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="why-title">Vì sao chọn tụi mình?</h2>
+          <p>Tụi mình muốn chuyến đi của bạn an toàn, thoải mái và không phải lo nghĩ gì.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">🔧</span>
+            <h3>Xe đời mới, bảo dưỡng định kỳ</h3>
+            <p>Kiểm tra phanh, lốp, dầu máy trước mỗi lượt giao xe.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">⛑️</span>
+            <h3>Tặng 2 mũ bảo hiểm + áo mưa</h3>
+            <p>Mũ sạch sẽ, đạt chuẩn; áo mưa luôn có sẵn trong cốp xe.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">📍</span>
+            <h3>Giao nhận tận nơi</h3>
+            <p>Giao tại khách sạn, nhà riêng hoặc sân bay Tân Sơn Nhất.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">🛟</span>
+            <h3>Cứu hộ 24/7</h3>
+            <p>Xe hỏng giữa đường? Gọi hotline, tụi mình có mặt hoặc đổi xe khác.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VIDEO -->
+    <section class="section" aria-labelledby="video-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="video-title">Sài Gòn trên hai bánh</h2>
+          <p>Ngắm Sài Gòn qua những cung đường quen thuộc trước khi bạn tự mình trải nghiệm.</p>
+        </div>
+        <div class="video-frame" id="video-frame"></div>
+      </div>
+    </section>
+
+    <!-- 7. ĐÁNH GIÁ KHÁCH HÀNG -->
+    <section class="section section--soft" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="reviews-title">Khách hàng nói gì về tụi mình</h2>
+          <p>Hơn 500 lượt khách trong và ngoài nước đã dạo Sài Gòn cùng Xe Dạo.</p>
+        </div>
+        <div class="review-grid" id="review-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. THỦ TỤC 3 BƯỚC -->
+    <section class="section" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="steps-title">Thủ tục thuê xe chỉ 3 bước</h2>
+          <p>Nhanh gọn, không cần đặt cọc trước khi nhận xe.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3>Chọn xe online</h3>
+            <p>Chọn xe, ngày thuê và hình thức nhận xe. Nhận mã đơn ngay sau 1 phút.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3>Nhận xe</h3>
+            <p>Xuất trình CCCD/hộ chiếu (hoặc đặt cọc), kiểm tra xe cùng nhân viên.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3>Trả xe &amp; thanh toán</h3>
+            <p>Trả xe đúng hẹn tại tiệm hoặc nơi hẹn, thanh toán tiền mặt hay chuyển khoản.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="section section--soft" id="faq" aria-labelledby="faq-title">
+      <div class="container faq">
+        <div class="section-head">
+          <h2 id="faq-title">Câu hỏi thường gặp</h2>
+          <p>Chưa thấy câu trả lời? Nhắn Zalo cho tụi mình nhé.</p>
+        </div>
+        <div class="accordion" id="faq-list">
+          <div class="accordion__item">
+            <button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Thuê xe có cần bằng lái không?</button>
+            <div class="accordion__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn">
+              <div>Xe trên 50cc cần bằng lái A1 theo luật Việt Nam. Nếu chưa có bằng, bạn có thể chọn xe điện VinFast Evo200 – loại xe không cần bằng lái.</div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Cần chuẩn bị giấy tờ gì khi nhận xe?</button>
+            <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn">
+              <div>Bạn xuất trình CCCD (khách Việt Nam) hoặc hộ chiếu (khách nước ngoài). Nếu không muốn để lại giấy tờ, bạn có thể đặt cọc tiền mặt theo giá trị xe.</div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Xăng xe tính thế nào?</button>
+            <div class="accordion__panel" id="faq-3" role="region" aria-labelledby="faq-3-btn">
+              <div>Xe được giao kèm một lượng xăng nhỏ đủ đến cây xăng gần nhất. Bạn trả xe với mức xăng tương đương lúc nhận là được.</div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">Xe bị hỏng giữa đường thì sao?</button>
+            <div class="accordion__panel" id="faq-4" role="region" aria-labelledby="faq-4-btn">
+              <div>Bạn gọi hotline 24/7, tụi mình sẽ đến sửa tận nơi hoặc đổi xe khác. Hỏng do lỗi kỹ thuật của xe thì bạn không mất phí.</div>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">Trả xe trễ có bị tính phí không?</button>
+            <div class="accordion__panel" id="faq-5" role="region" aria-labelledby="faq-5-btn">
+              <div>Trễ dưới 2 giờ được miễn phí. Từ 2 đến 6 giờ tính thêm nửa ngày, trên 6 giờ tính thêm 1 ngày. Báo trước qua Zalo để tụi mình sắp xếp nhé.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA CUỐI -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band__inner">
+        <div>
+          <h2 id="cta-title">Sẵn sàng dạo Sài Gòn chưa?</h2>
+          <p>Chọn xe trong 1 phút, tụi mình giao tận nơi cho bạn.</p>
+        </div>
+        <a class="btn btn--white btn--lg" href="./xe.html">Chọn xe ngay →</a>
+      </div>
+    </section>
+
   </main>
 
   <div id="layout-footer"></div>

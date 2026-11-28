@@ -12,7 +12,7 @@ const CONFIG = {
   SUPABASE_KEY: 'sb_publishable_-Tc-_mUvL7-y-ZH0ahRLHg_bZgsrA2c',   // Publishable key (sb_publishable_...) hoặc anon key
 
   // Video YouTube giới thiệu Sài Gòn (phần sau "v=" trong link YouTube)
-  YOUTUBE_VIDEO_ID: '',
+  YOUTUBE_VIDEO_ID: 'LjDjXXM62Xg',
 
   // Thông tin liên hệ (dữ liệu demo)
   BRAND_NAME: 'Xe Dạo Sài Gòn',
