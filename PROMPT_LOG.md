@@ -23,11 +23,15 @@
 **Prompt:**
 > Tạo logo cho thương hiệu cho thuê xe máy du lịch tên "Xe Dạo Sài Gòn". Màu chủ đạo cam #F26B1D và xanh cổ vịt #0F4C5C. Biểu tượng: xe tay ga cách điệu kết hợp đường nét gợi Sài Gòn (ví dụ Bitexco hoặc hàng cây). Phong cách phẳng (flat), đơn giản, dễ đọc ở kích thước 48px, nền trong suốt, có chữ "Xe Dạo Sài Gòn". Dùng cho website.
 
-**Kết quả:** _(dán ảnh logo đã chọn, lưu thành images/logo.png; ghi lại nếu phải tạo nhiều lần)_
+**Kết quả:** Tạo được logo biểu tượng xe tay ga + đường chân trời Sài Gòn, màu cam – xanh cổ vịt, lưu thành `logo.png`. Ở M0, Claude Code cắt bớt viền trắng và thu về 256px thành `images/logo.png` (≈ 90KB); logo này dùng thống nhất cho header, footer và favicon.
 
-## Prompt 4 – Setup Supabase (thủ công)
-**Thao tác:** Tạo project Supabase → SQL Editor → dán `database/supabase_schema.sql` → Run.
-**Kết quả:** _(chụp màn hình Table Editor có 12 xe)_
+## Prompt 4 – Setup Supabase (thủ công, theo hướng dẫn của Claude)
+**Thao tác:**
+1. Hỏi Claude "cụ thể bước 3 làm sao" → Claude hướng dẫn từng bước: đăng nhập supabase.com bằng GitHub → New project `xe-dao-sai-gon`, region Singapore → SQL Editor → dán `database/supabase_schema.sql` → Run (xác nhận cảnh báo "destructive operation").
+2. Test thử RPC `create_booking` trong SQL Editor, sau đó xoá đơn test bằng `truncate table bookings restart identity;`.
+3. Lấy Project URL + Publishable key (Project Settings → API Keys). Claude giải thích web tĩnh **không cần mật khẩu database**, không dùng secret key.
+
+**Kết quả:** Table Editor có bảng `motorbikes` 12 xe và bảng `bookings` (0 dòng); RLS bật cho cả 2 bảng.
 
 ---
 
@@ -186,15 +190,38 @@ _(Lần đầu bị gián đoạn, tôi gửi lại prompt kèm "Try again".)_
 - Thử thật trên link deploy: **đặt xe (INSERT)** mã `XD261128-CDCA` 300.000đ → **đổi ngày (UPDATE)** 7 ngày 945.000đ → **huỷ (DELETE)**, DB trả `[]`; đơn test đã xoá.
 - Cập nhật Tiến độ M7 trong `CLAUDE.md`. Commit `f1c2642 M7: GitHub + GitHub Pages – hoàn tất` và push.
 
-### Prompt 20 – Deploy Cloudflare
-> _(Chưa có trong phiên Claude Code ghi nhật ký này – tôi tự điền prompt đã dùng.)_
+### Prompt 20 – Deploy lên Cloudflare Pages
+**Công cụ:** Claude (claude.ai, Project "project thi") hướng dẫn + thao tác thủ công trên dash.cloudflare.com
 
-**Kết quả:** _(điền: công cụ / thao tác đã dùng, link Cloudflare Pages, lỗi gặp phải nếu có)_
+**Prompt / thao tác:**
+1. Hỏi Claude: "đưa lên cloudflare nữa" → Claude hướng dẫn các bước theo Bài 7 (Setup Cloudflare Pages).
+2. Đăng ký tài khoản Cloudflare (gói Free, không cần thẻ tín dụng).
+3. Vào Workers & Pages → Create application. Trang "Create an app" mặc định tạo Workers → hỏi Claude "chọn cái nào" (kèm ảnh chụp màn hình) → Claude chỉ bấm "Continue to Pages" (legacy Pages workflow) để deploy web tĩnh đúng như lý thuyết.
+4. Chọn Import an existing Git repository → Connect GitHub → Authorize Cloudflare → chọn repo `dungpython/xe-dao-sai-gon` → Begin setup.
+5. Cấu hình build:
+   - Project name: `xe-dao-sai-gon`
+   - Production branch: `main`
+   - Framework preset: None
+   - Build command: để trống (web HTML/CSS/JS thuần, không cần build)
+   - Build output directory: để trống
+   - Environment variables: không cần (Supabase publishable key đã nằm trong `js/config.js`)
+6. Bấm Save and Deploy, chờ khoảng 1–2 phút.
+
+**Kết quả:**
+- Deploy thành công, link website: https://xe-dao-sai-gon.pages.dev/
+- Kiểm tra trên link Cloudflare: 5 trang liên kết đúng, 12 xe hiện ảnh, đặt xe / đổi ngày / huỷ đơn ghi đúng vào Supabase, video YouTube và Google Maps hiển thị.
+- Tự động hoá: mỗi lần push code lên nhánh `main`, cả Cloudflare Pages và GitHub Pages đều tự build và cập nhật lại.
+- Lỗi gặp phải: giao diện Cloudflare mới mặc định tạo Workers (khác slide bài giảng) → xử lý bằng cách chọn "Continue to Pages". Không gặp lỗi build.
 
 ### Prompt 21 – Cập nhật nhật ký prompt
 > Hãy cập nhật PROMPT_LOG.md: bổ sung đầy đủ các prompt tôi đã dùng từ M0 đến M7 (kể cả các prompt sửa lỗi, đổi ảnh, đổi số điện thoại/địa chỉ, deploy GitHub Pages và Cloudflare) theo đúng thứ tự, mỗi prompt ghi rõ phần "Kết quả": file nào được tạo/sửa, lỗi gặp phải và cách sửa. Giữ nguyên Prompt 1–4 đã có. Sau đó commit và push.
 
 **Kết quả:** Viết lại phần từ Prompt 5 trong file này theo đúng thứ tự thực tế, kèm file tạo/sửa, lỗi và cách sửa, mã commit. Commit và push lên GitHub.
+
+### Prompt 22 – Soạn báo cáo (Claude, claude.ai Project)
+> họ tên: Vũ Tiến Dũng – nội dung PROMPT_LOG.md: (dán file) – bạn hãy làm và hướng dẫn đưa lên github
+
+**Kết quả:** Claude bổ sung phần Cloudflare (Prompt 20), kết quả Prompt 3–4 vào PROMPT_LOG.md; soạn báo cáo `BaiLam_VuTienDung.docx` / `.pdf` gồm mô tả dự án, các trang (kèm ảnh chụp giao diện), chức năng, các file .md, thứ tự prompt và kết quả; hướng dẫn đưa báo cáo lên GitHub.
 
 ---
 
@@ -202,7 +229,8 @@ _(Lần đầu bị gián đoạn, tôi gửi lại prompt kèm "Try again".)_
 
 | Hạng mục | Kết quả |
 |---|---|
-| Website | https://dungpython.github.io/xe-dao-sai-gon/ |
+| Website (GitHub Pages) | https://dungpython.github.io/xe-dao-sai-gon/ |
+| Website (Cloudflare Pages) | https://xe-dao-sai-gon.pages.dev/ |
 | Source code | https://github.com/dungpython/xe-dao-sai-gon |
 | Số trang | 5 (Trang chủ, Về chúng tôi, Danh sách xe, Chi tiết xe, Đơn thuê) |
 | Thao tác DB | INSERT (đặt xe) · UPDATE (đổi ngày) · DELETE (huỷ đơn) · SELECT (xem xe, tra cứu) – qua 4 RPC + RLS |

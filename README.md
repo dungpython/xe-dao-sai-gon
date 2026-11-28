@@ -5,6 +5,7 @@ Website cho thuê xe máy du lịch tại TP.HCM – đặt xe online, giao xe t
 
 - 🌐 Website: [https://dungpython.github.io/xe-dao-sai-gon/](https://dungpython.github.io/xe-dao-sai-gon/)
 - 💻 Source code: [https://github.com/dungpython/xe-dao-sai-gon](https://github.com/dungpython/xe-dao-sai-gon)
+- 📄 Báo cáo: [BaiLam_VuTienDung](./BaiLam_VuTienDung.docx)
 
 ## Tính năng
 
