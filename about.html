@@ -15,6 +15,7 @@
   <div id="layout-header"></div>
 
   <main id="main">
+    <!-- 1. Banner + breadcrumb -->
     <section class="page-banner">
       <div class="container">
         <h1>Về chúng tôi</h1>
@@ -24,12 +25,163 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="placeholder-box">
-          <p>Câu chuyện, cam kết, thủ tục &amp; chính sách, liên hệ và Google Maps sẽ làm ở module M5.</p>
-          <a class="btn btn--primary" href="./xe.html">Chọn xe ngay</a>
+    <!-- 2. Câu chuyện -->
+    <section class="section" aria-labelledby="story-title">
+      <div class="container about-story">
+        <div class="about-story__media">
+          <img src="./images/xe/honda-air-blade.jpg" alt="Xe Honda Air Blade của Xe Dạo Sài Gòn sẵn sàng giao cho khách"
+               width="800" height="800" loading="lazy" onerror="imgFallback(this)">
+          <div class="about-story__badge">
+            <strong>Từ 2019</strong>
+            <span>đồng hành cùng khách du lịch</span>
+          </div>
         </div>
+        <div class="about-story__content">
+          <span class="hero__eyebrow">💛 Câu chuyện của tụi mình</span>
+          <h2 id="story-title">Từ một chiếc xe cho bạn bè mượn, đến tiệm xe của người Sài Gòn</h2>
+          <p>Xe Dạo Sài Gòn bắt đầu từ chuyện rất nhỏ: bạn bè từ khắp nơi ghé chơi, ai cũng muốn tự chạy xe dạo phố nhưng không biết thuê ở đâu cho uy tín, giá bao nhiêu là hợp lý. Tụi mình cho mượn xe, chỉ đường, giới thiệu quán ngon – rồi bạn của bạn cũng tìm tới.</p>
+          <p>Bây giờ tụi mình có hơn 12 dòng xe đời mới, giao xe tận khách sạn hay sân bay. Nhưng tinh thần vẫn vậy: <strong>giá rõ ràng, xe sạch sẽ, hỗ trợ như người bạn địa phương</strong> – để bạn chỉ việc tận hưởng Sài Gòn trên hai bánh.</p>
+          <ul class="about-stats">
+            <li><strong>500+</strong><span>lượt khách</span></li>
+            <li><strong>12+</strong><span>dòng xe</span></li>
+            <li><strong>4.9/5</strong><span>đánh giá</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Cam kết -->
+    <section class="section section--soft" aria-labelledby="promise-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="promise-title">4 cam kết của tụi mình</h2>
+          <p>Điều tụi mình giữ với mọi khách, dù bạn thuê 1 ngày hay 1 tháng.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">💰</span>
+            <h3>Giá minh bạch</h3>
+            <p>Giá niêm yết rõ trên web, tính tiền tự động. Không phụ phí ẩn khi nhận xe.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">🔧</span>
+            <h3>Xe đời mới, an toàn</h3>
+            <p>Bảo dưỡng định kỳ, kiểm tra phanh – lốp – đèn trước mỗi lượt giao.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">🚚</span>
+            <h3>Giao xe đúng hẹn</h3>
+            <p>Giao tận nơi nội thành trong 30 phút, sân bay theo giờ chuyến bay của bạn.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">🛟</span>
+            <h3>Hỗ trợ 24/7</h3>
+            <p>Xe gặp sự cố? Gọi hoặc nhắn Zalo, tụi mình sửa tận nơi hoặc đổi xe khác.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Thủ tục & chính sách -->
+    <section class="section" id="chinh-sach" aria-labelledby="policy-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="policy-title">Thủ tục &amp; chính sách thuê xe</h2>
+          <p>Đọc nhanh trước khi đặt để chuyến đi suôn sẻ nhé.</p>
+        </div>
+        <div class="policy-grid">
+          <article class="card policy-card">
+            <span class="policy-card__icon" aria-hidden="true">🪪</span>
+            <h3>Giấy tờ cần có</h3>
+            <ul class="check-list">
+              <li>Khách Việt Nam: CCCD gắn chip (bản gốc).</li>
+              <li>Khách nước ngoài: hộ chiếu còn hạn.</li>
+              <li>Bằng lái A1 với xe trên 50cc (xe điện VinFast Evo200 không cần bằng).</li>
+            </ul>
+          </article>
+          <article class="card policy-card">
+            <span class="policy-card__icon" aria-hidden="true">💵</span>
+            <h3>Tiền cọc</h3>
+            <ul class="check-list">
+              <li>Để lại CCCD/hộ chiếu: không cần đặt cọc tiền.</li>
+              <li>Không muốn để giấy tờ: cọc 2.000.000đ – 5.000.000đ tuỳ dòng xe.</li>
+              <li>Hoàn cọc ngay khi trả xe nguyên trạng.</li>
+            </ul>
+          </article>
+          <article class="card policy-card">
+            <span class="policy-card__icon" aria-hidden="true">⏰</span>
+            <h3>Trả xe trễ</h3>
+            <ul class="check-list">
+              <li>Trễ dưới 2 giờ: miễn phí.</li>
+              <li>Trễ 2 – 6 giờ: tính thêm nửa ngày thuê.</li>
+              <li>Trễ trên 6 giờ: tính thêm 1 ngày. Báo trước qua Zalo để tụi mình sắp xếp.</li>
+            </ul>
+          </article>
+          <article class="card policy-card">
+            <span class="policy-card__icon" aria-hidden="true">👥</span>
+            <h3>An toàn khi lái</h3>
+            <ul class="check-list">
+              <li>Chở tối đa 2 người lớn, luôn đội mũ bảo hiểm.</li>
+              <li>Không chở hàng cồng kềnh, không chạy đua.</li>
+              <li>Đổi ngày / huỷ đơn miễn phí trước ngày nhận xe tại trang <a href="./don-thue.html">Đơn thuê</a>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Liên hệ & bản đồ -->
+    <section class="section section--soft" id="lien-he" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2 id="contact-title">Liên hệ &amp; ghé tiệm</h2>
+          <p class="text-muted">Tụi mình ở ngay khu phố Tây Bùi Viện, đi bộ 5 phút tới chợ Bến Thành. Ghé chơi hoặc nhắn trước để tụi mình chuẩn bị xe nhé!</p>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-list__icon" aria-hidden="true">📍</span>
+              <div><span class="contact-list__label">Địa chỉ</span>
+                <a id="ct-address" href="https://www.google.com/maps/search/?api=1&amp;query=68+B%C3%B9i+Vi%E1%BB%87n+TP.HCM" target="_blank" rel="noopener">68 Bùi Viện, Phường Bến Thành, TP.HCM</a></div>
+            </li>
+            <li>
+              <span class="contact-list__icon" aria-hidden="true">📞</span>
+              <div><span class="contact-list__label">Hotline / Zalo</span>
+                <a id="ct-phone" href="tel:0909123456">0909 123 456</a></div>
+            </li>
+            <li>
+              <span class="contact-list__icon" aria-hidden="true">✉️</span>
+              <div><span class="contact-list__label">Email</span>
+                <a id="ct-email" href="mailto:hello@xedaosaigon.vn">hello@xedaosaigon.vn</a></div>
+            </li>
+            <li>
+              <span class="contact-list__icon" aria-hidden="true">🕗</span>
+              <div><span class="contact-list__label">Giờ mở cửa</span>
+                <span id="ct-hours">7:00 – 21:00 mỗi ngày</span></div>
+            </li>
+          </ul>
+          <div class="contact-actions">
+            <a class="btn btn--zalo" id="ct-zalo" href="https://zalo.me/0909123456" target="_blank" rel="noopener">💬 Chat Zalo</a>
+            <a class="btn btn--primary" id="ct-call" href="tel:0909123456">📞 Gọi ngay</a>
+            <a class="btn btn--outline" id="ct-direction" href="https://www.google.com/maps/search/?api=1&amp;query=68+B%C3%B9i+Vi%E1%BB%87n+TP.HCM" target="_blank" rel="noopener">📍 Chỉ đường</a>
+          </div>
+        </div>
+
+        <div class="contact-map">
+          <iframe id="ct-map"
+            src="https://www.google.com/maps?q=68+B%C3%B9i+Vi%E1%BB%87n+TP.HCM&amp;output=embed"
+            title="Bản đồ tiệm Xe Dạo Sài Gòn – 68 Bùi Viện, TP.HCM"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band__inner">
+        <div>
+          <h2 id="cta-title">Sẵn sàng dạo Sài Gòn cùng tụi mình?</h2>
+          <p>Chọn xe trong 1 phút, giao tận nơi cho bạn.</p>
+        </div>
+        <a class="btn btn--white btn--lg" href="./xe.html">Chọn xe ngay →</a>
       </div>
     </section>
   </main>
