@@ -52,7 +52,7 @@ Claude Code tự đọc file này mỗi phiên. Luôn đọc thêm `PRD.md`, `DE
 ## Tiến độ
 
 - [x] M0 Khung project + layout dùng chung (28/11/2026 – layout render vào `#layout-header` / `#layout-footer`; trang chi tiết thêm class `has-sticky-cta` vào body để nút nổi không che nút đặt xe trên mobile)
-- [ ] M1 Kết nối Supabase + Danh sách xe & bộ lọc
+- [x] M1 Kết nối Supabase + Danh sách xe & bộ lọc (28/11/2026 – thẻ xe dùng chung `renderBikeCard()` trong utils.js; client Supabase tên `db` vì CDN chiếm tên `supabase`; còn thiếu 12 ảnh `images/xe/<slug>.jpg` → Console báo 404 tới khi bổ sung)
 - [ ] M2 Trang chủ
 - [ ] M3 Chi tiết xe + Đặt xe (INSERT)
 - [ ] M4 Đơn thuê: tra cứu, đổi ngày (UPDATE), huỷ (DELETE)

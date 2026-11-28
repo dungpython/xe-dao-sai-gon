@@ -54,6 +54,13 @@ function parseISODate(str) {
   return isNaN(d) ? null : d;
 }
 
+/** Đúng định dạng "yyyy-mm-dd" và là ngày có thật (loại "2026-02-31") */
+function isISODate(str) {
+  if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+  const d = parseISODate(str);
+  return !!d && toISODate(d) === str;
+}
+
 /** "yyyy-mm-dd" | Date -> "dd/mm/yyyy" */
 function formatDate(value) {
   const d = value instanceof Date ? value : parseISODate(value);
@@ -314,6 +321,76 @@ function resolveImage(path) {
   if (!path) return PLACEHOLDER_IMG;
   if (/^(https?:)?\/\//.test(path) || path.startsWith('./') || path.startsWith('data:')) return path;
   return './' + path.replace(/^\/+/, '');
+}
+
+/* ---------- Thẻ xe dùng chung (Danh sách xe, Trang chủ, Xe cùng loại) ---------- */
+
+/** Bỏ dấu tiếng Việt + chữ thường, để tìm kiếm "vision" khớp "Vision", "xe dien" khớp "Xe điện" */
+function normalizeText(str) {
+  return String(str ?? '')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .toLowerCase().trim();
+}
+
+/** "110cc · Số tự động · 2 chỗ" */
+function bikeSpecs(bike) {
+  return [bike.engine, bike.transmission, bike.seats ? `${bike.seats} chỗ` : '']
+    .filter(Boolean).join(' · ');
+}
+
+/** % giảm giá khi có old_price lớn hơn giá hiện tại, ngược lại 0 */
+function discountPercent(bike) {
+  const oldP = Number(bike.old_price);
+  const p = Number(bike.price_per_day);
+  if (!oldP || !p || oldP <= p) return 0;
+  return Math.round(((oldP - p) / oldP) * 100);
+}
+
+/**
+ * HTML 1 thẻ xe theo DESIGN.md 5.5.
+ * opts.pickup / opts.return: ngày 'yyyy-mm-dd' truyền sang trang chi tiết (nếu có).
+ */
+function renderBikeCard(bike, opts = {}) {
+  const href = buildUrl('./xe-chi-tiet.html', { slug: bike.slug, pickup: opts.pickup, return: opts.return });
+  const name = escapeHTML(bike.name);
+  const pct = discountPercent(bike);
+  const catLabel = CATEGORY_LABELS[bike.category] || bike.category || '';
+
+  return `
+    <article class="bike-card">
+      <a class="bike-card__media" href="${href}" tabindex="-1" aria-hidden="true">
+        <img src="${escapeHTML(resolveImage(bike.image))}" alt="Xe ${name} cho thuê tại Sài Gòn"
+             width="800" height="800" loading="lazy" onerror="imgFallback(this)">
+        ${catLabel ? `<span class="chip bike-card__cat">${escapeHTML(catLabel)}</span>` : ''}
+        ${pct ? `<span class="chip chip--accent bike-card__sale">-${pct}%</span>` : ''}
+      </a>
+      <div class="bike-card__body">
+        ${bike.license_required === false ? '<span class="chip chip--success bike-card__nolicense">Không cần bằng</span>' : ''}
+        <h3 class="bike-card__title"><a href="${href}">${name}</a></h3>
+        <p class="bike-card__specs">${escapeHTML(bikeSpecs(bike))}</p>
+        <p class="bike-card__price">
+          <span class="price">${formatVND(bike.price_per_day)}<small>/ngày</small></span>
+          ${pct ? `<span class="price-old">${formatVND(bike.old_price)}</span>` : ''}
+        </p>
+        <div class="bike-card__actions">
+          <a class="btn btn--outline" href="${href}" aria-label="Xem chi tiết ${name}">Chi tiết</a>
+          <a class="btn btn--primary" href="${href}#dat-xe" aria-label="Đặt xe ${name}">Đặt xe</a>
+        </div>
+      </div>
+    </article>`;
+}
+
+/** n thẻ khung xương khi đang tải */
+function renderSkeletonCards(n = 6) {
+  const one = `
+    <div class="skeleton-card" aria-hidden="true">
+      <div class="skeleton skeleton--img"></div>
+      <div class="skeleton skeleton--line"></div>
+      <div class="skeleton skeleton--line"></div>
+      <div class="skeleton skeleton--line short"></div>
+    </div>`;
+  return one.repeat(n);
 }
 
 /* ---------- Khác ---------- */

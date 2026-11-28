@@ -25,12 +25,69 @@
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="placeholder-box">
-          <p>Bộ lọc và lưới thẻ xe tải từ Supabase sẽ làm ở module M1.</p>
-          <p class="text-small">Xem thử trang chi tiết:</p>
-          <a class="btn btn--outline" href="./xe-chi-tiet.html?slug=honda-vision">Honda Vision</a>
-          <a class="btn btn--primary" href="./xe-chi-tiet.html?slug=honda-vision#dat-xe">Đặt xe</a>
+      <div class="container catalog">
+        <div class="filter-overlay" id="filter-overlay" aria-hidden="true"></div>
+
+        <!-- Sidebar bộ lọc (mobile/tablet: ngăn kéo từ dưới lên) -->
+        <aside class="catalog__sidebar" id="filter-panel" aria-label="Bộ lọc xe">
+          <div class="filter-panel__head">
+            <h2>Bộ lọc</h2>
+            <button type="button" class="filter-panel__close" id="filter-close" aria-label="Đóng bộ lọc">×</button>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title" for="f-search">Tìm theo tên</label>
+            <input type="search" id="f-search" class="form-control" placeholder="VD: Vision, Exciter…" autocomplete="off">
+          </div>
+
+          <fieldset class="filter-group">
+            <legend class="filter-title">Loại xe</legend>
+            <div class="filter-options" id="f-category"></div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend class="filter-title">Hãng xe</legend>
+            <div class="filter-options" id="f-brand">
+              <span class="filter-loading">Đang tải…</span>
+            </div>
+          </fieldset>
+
+          <div class="filter-group">
+            <label class="switch">
+              <input type="checkbox" id="f-nolicense">
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>Chỉ xe không cần bằng lái</span>
+            </label>
+          </div>
+
+          <button type="button" class="btn btn--ghost btn--block" id="f-reset">Xoá bộ lọc</button>
+
+          <div class="filter-panel__foot">
+            <button type="button" class="btn btn--primary btn--block" id="f-apply">Xem <span id="apply-count">0</span> xe</button>
+          </div>
+        </aside>
+
+        <!-- Kết quả -->
+        <div class="catalog__main">
+          <div class="notice" id="date-notice" hidden></div>
+
+          <div class="catalog__toolbar">
+            <button type="button" class="btn btn--outline btn--sm filter-toggle" id="filter-open"
+                    aria-controls="filter-panel" aria-expanded="false">
+              ☰ Bộ lọc <span class="filter-badge" id="filter-badge" hidden>0</span>
+            </button>
+            <p class="catalog__count" id="result-count" aria-live="polite">Đang tải danh sách xe…</p>
+            <div class="catalog__sort">
+              <label for="f-sort">Sắp xếp:</label>
+              <select id="f-sort" class="form-control">
+                <option value="featured">Nổi bật</option>
+                <option value="price-asc">Giá tăng dần</option>
+                <option value="price-desc">Giá giảm dần</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bike-grid bike-grid--catalog" id="bike-grid" aria-busy="true"></div>
         </div>
       </div>
     </section>
