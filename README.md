@@ -15,10 +15,13 @@ Website cho thuê xe máy du lịch tại TP.HCM – đặt xe online, giao xe t
 | Trang chủ | Hero + form tìm xe nhanh, thống kê, xe nổi bật có tab lọc, bảng giá, phí giao xe & ưu đãi, video YouTube, đánh giá, FAQ |
 | Về chúng tôi | Câu chuyện, cam kết, thủ tục & chính sách, Google Maps |
 | Danh sách xe | Lọc theo loại/hãng/không cần bằng, tìm theo tên, sắp xếp theo giá |
-| Chi tiết xe | Thông số, giá, **đặt xe** với tính tiền tức thì → nhận mã đơn |
-| Đơn thuê | **Tra cứu** bằng SĐT + mã đơn, **đổi ngày**, **huỷ đơn** |
+| Chi tiết xe | Thông số, giá, **đặt xe** với tính tiền tức thì → nhận mã đơn; chọn phương thức thanh toán (mô phỏng) |
+| Đơn thuê | **Tra cứu** bằng SĐT + mã đơn, **đổi ngày**, **huỷ đơn**, thanh toán mô phỏng |
+| Tất cả trang | 💬 **Chatbot "Trợ lý cơ bản"**: trả lời theo từ khoá tiếng Việt (có dấu / không dấu) về giá xe, giấy tờ, giao xe, ưu đãi, đặt xe, thanh toán, liên hệ… – không dùng AI, không cần API key; giá xe lấy thật từ database |
 
-Thao tác database: **INSERT** (đặt xe) · **UPDATE** (đổi ngày) · **DELETE** (huỷ đơn) · SELECT (xem xe, tra cứu đơn).
+Thao tác database: **INSERT** (đặt xe) · **UPDATE** (đổi ngày, giả lập thanh toán) · **DELETE** (huỷ đơn) · SELECT (xem xe, tra cứu đơn).
+
+**Thanh toán là mô phỏng** phục vụ đồ án: tiền mặt · chuyển khoản mã VietQR tới tài khoản demo · ví MoMo / ZaloPay / thẻ (demo) – không kết nối cổng thanh toán thật, không trừ tiền thật.
 
 ## Công nghệ
 
@@ -26,7 +29,7 @@ HTML5 · CSS3 · JavaScript thuần · Supabase (PostgreSQL + RLS + RPC) · GitH
 
 ## Cài đặt & chạy
 
-1. **Supabase**: tạo project (region Singapore) → SQL Editor → dán `database/supabase_schema.sql` → Run → kiểm tra Table Editor có 12 xe.
+1. **Supabase**: tạo project (region Singapore) → SQL Editor → chạy lần lượt `database/supabase_schema.sql`, `database/payment_update.sql`, `database/payment_update_v2.sql` → kiểm tra Table Editor có 12 xe.
 2. Lấy **Project URL** và **Publishable key** (Project Settings → API) → điền vào `js/config.js`.
 3. Mở thư mục bằng VS Code → chuột phải `index.html` → **Open with Live Server**.
 

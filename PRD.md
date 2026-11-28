@@ -51,6 +51,7 @@
 | F14 | Đánh giá khách hàng (dữ liệu tĩnh trong JS) | Trang chủ | – | Should |
 | F15 | Trang Admin tự làm | – | – | Won't (dùng Supabase Table Editor) |
 | F16 | **Thanh toán mô phỏng** – 5 phương thức khi đặt xe: Tiền mặt khi nhận xe (mặc định) · Chuyển khoản ngân hàng (mã VietQR, admin xác nhận) · Ví MoMo (demo) · ZaloPay (demo) · Thẻ tín dụng/ghi nợ (demo, thẻ thử nghiệm điền sẵn). Ví / thẻ có nút "Giả lập thanh toán thành công". Trang Đơn thuê hiện trạng thái thanh toán và nút "Thanh toán" | Chi tiết xe + Đơn thuê | INSERT (`p_payment_method`), SELECT, **UPDATE** (RPC `simulate_payment`) | Should |
+| F17 | **Chatbot "Trợ lý cơ bản"** – nút chat nổi trên cả 5 trang; trả lời theo **từ khoá tiếng Việt** (có dấu / không dấu), **không dùng AI, không cần API key**: bảng giá, xe rẻ nhất, xe điện / không cần bằng, xe phượt, xe cao cấp, giấy tờ, tiền cọc, giao xe & phí, ưu đãi, cách đặt xe, đổi ngày / huỷ, thanh toán, giờ mở cửa, địa chỉ, hotline. Giá xe lấy thật từ DB, gợi ý xe kèm link chi tiết; 6 nút gợi ý nhanh; câu lạ → trả lời lịch sự + gợi ý hotline / Zalo; lịch sử giữ trong phiên | Tất cả | SELECT (`getBikes`) | Should |
 
 ### Quy tắc nghiệp vụ (logic)
 

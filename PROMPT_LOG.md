@@ -255,6 +255,15 @@ _(Trước đó tôi chạy thêm `database/payment_update_v2.sql`: `payment_met
 - Test (SĐT 0900000006): tiền mặt → không có nút thanh toán; chuyển khoản → VietQR, không có nút giả lập; MoMo, ZaloPay, Thẻ → giả lập → DB `paid`, toast; thanh toán ZaloPay ngay ở trang Đơn thuê → thẻ đơn đổi "Đã thanh toán" và mất nút Đổi ngày / Huỷ; DB chặn huỷ / đổi ngày đơn đã trả; 4 ô thẻ đều `readonly`, không có `name`, không nằm trong form, gõ phím thật không đổi giá trị; mobile 375px không tràn; Console sạch.
 - Đơn test còn lại: chuyển khoản `XD261128-19D2` (để tôi tự đổi paid trong Table Editor) và 4 đơn đã thanh toán `XD261128-C0BD`, `-6857`, `-1701`, `-7F94` (không huỷ được trên web → xoá tay trong Supabase).
 
+### Prompt 27 – Chatbot "Trợ lý cơ bản" (theo từ khoá, không AI)
+> Hãy thêm CHATBOT tư vấn dạng "Trợ lý cơ bản" (trả lời theo từ khoá, KHÔNG dùng AI, KHÔNG cần API key): 1. js/chatbot.js + CSS, nạp trên cả 5 trang; nút chat tròn nổi phía trên nút Zalo/Gọi (không chồng, không che nút "Xác nhận đặt xe" trên mobile); khung chat desktop 360x520, mobile gần toàn màn hình; tiêu đề "Trợ lý Xe Dạo Sài Gòn", lời chào, ô nhập, nút gửi, hiệu ứng "đang trả lời…", nút đóng; lịch sử trong sessionStorage. 2. Trả lời theo từ khoá tiếng Việt có dấu / không dấu cho các chủ đề: bảng giá, xe rẻ nhất, xe điện / không cần bằng, xe phượt, xe cao cấp, giấy tờ, tiền cọc, giao xe & phí, ưu đãi, cách đặt xe, đổi ngày / huỷ, thanh toán, giờ mở cửa, địa chỉ, hotline; danh sách xe và giá lấy từ getBikes(), gợi ý xe kèm link xe-chi-tiet.html?slug=...; liên hệ từ config.js. 3. 4–6 nút gợi ý nhanh; không hiểu thì trả lời lịch sự + gợi ý hotline/Zalo. 4. Cập nhật PRD, DESIGN, README, PROMPT_LOG. 5. Test ≥10 câu mẫu (có câu không dấu), link xe đúng, câu lạ, mobile 375px, Console; commit và push.
+
+**Kết quả:**
+- Tạo `js/chatbot.js`: nhận diện ý định bằng **cụm từ khoá không dấu** (câu hỏi bỏ dấu bằng `normalizeText` có sẵn trong utils.js), chấm điểm theo số từ khớp → cụm dài, cụ thể thắng; nhận ra **tên mẫu xe** ("vision", "air blade" – ưu tiên tên dài nhất nên không nhầm Air Blade với Blade) và **loại xe** ("gia xe ga" → bảng giá xe tay ga). Giá xe lấy từ `getBikes()` (tải 1 lần, lỗi thì báo + link trang Thuê xe); phí giao, ưu đãi, phương thức thanh toán lấy từ hằng số dùng chung; liên hệ từ `config.js`. Nút chat được chèn **vào đầu cụm nút nổi** của layout.js nên tự xếp trên Zalo/Gọi và kế thừa luật ẩn/đẩy lên trên mobile.
+- Sửa: `css/style.css` (mục 25), 5 trang HTML nạp `chatbot.js`; `about.html` nạp thêm CDN Supabase + `api.js` để chatbot có giá thật; `PRD.md` (F17), `DESIGN.md` (5.4 cụm nút nổi, 5.12 khung chat), `README.md` (tính năng chatbot + thanh toán mô phỏng, thứ tự chạy 3 file SQL), `CLAUDE.md`.
+- Test: 29 câu mẫu (có dấu, không dấu, có dấu câu) – VD "khong co bang lai" → VinFast Evo200 + link; "gia xe ga" → 4 xe tay ga + link; "vision gia bao nhieu" → Honda Vision; "giao xe san bay bao nhieu" → bảng phí giao; "abc xyz con meo" → câu mặc định + hotline/Zalo. Gõ phím thật + Enter, bấm chip gợi ý, hiệu ứng "đang trả lời" + khoá nút gửi, lịch sử còn khi chuyển trang, Esc đóng; mobile 375px: 3 nút nổi không chồng nhau, không đè thanh tổng tiền / nút "Xác nhận đặt xe", khung chat gần toàn màn hình; bấm link xe trong chat sang đúng trang; Console sạch ở cả 5 trang.
+- Lỗi khi test & cách sửa: "doi ngay thue the nao" bị hiểu thành "cách đặt xe" (cụm "thue the nao" 3 từ thắng "doi ngay" 2 từ) → thêm cụm "doi ngay thue" và xếp ý định đổi/huỷ lên trước đặt xe (hoà điểm thì ý định đứng trước thắng).
+
 ---
 
 ## Tổng kết
@@ -267,5 +276,6 @@ _(Trước đó tôi chạy thêm `database/payment_update_v2.sql`: `payment_met
 | Số trang | 5 (Trang chủ, Về chúng tôi, Danh sách xe, Chi tiết xe, Đơn thuê) |
 | Thao tác DB | INSERT (đặt xe) · UPDATE (đổi ngày) · DELETE (huỷ đơn) · SELECT (xem xe, tra cứu) – qua 4 RPC + RLS |
 | Thanh toán | Mô phỏng, 5 phương thức: tiền mặt · chuyển khoản VietQR tới tài khoản demo (admin xác nhận) · ví MoMo / ZaloPay / thẻ (demo, nút giả lập → RPC `simulate_payment`) |
+| Chatbot | "Trợ lý cơ bản" theo từ khoá tiếng Việt (không AI, không API key), giá xe lấy thật từ DB, có trên cả 5 trang |
 | Nhúng | Google Maps (About + footer), YouTube (Trang chủ) |
 | Lỗi đáng chú ý đã sửa | Ảnh .png ≠ .jpg trong DB; trùng tên hàm `getMyBookings`; `hidden` bị CSS ghi đè; focus modal; màu tự chế |

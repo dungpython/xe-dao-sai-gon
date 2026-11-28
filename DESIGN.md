@@ -61,7 +61,7 @@ Nền `--secondary`, chữ trắng 85%. 4 cột (mobile xếp dọc):
 Dòng cuối: `© 2026 Xe Dạo Sài Gòn – Đồ án học tập.` + dòng nhỏ: `Địa chỉ, số điện thoại và email là thông tin demo phục vụ đồ án học tập.`
 
 ### 5.4 Nút liên hệ nổi
-Góc phải dưới, xếp dọc: tròn 52px **Zalo** (xanh `--zalo`) và **Gọi** (cam, có hiệu ứng nhấp nháy vòng). Có tooltip khi hover. Trên mobile không che nút "Xác nhận đặt xe".
+Góc phải dưới, xếp dọc từ trên xuống: tròn 52px (mobile 48px) **Trợ lý** (nền `--secondary`, icon bong bóng chat – mở chatbot 5.12) · **Zalo** (xanh `--zalo`) · **Gọi** (cam, có hiệu ứng nhấp nháy vòng). Có tooltip khi hover. Trên mobile không che nút "Xác nhận đặt xe" (cả cụm đẩy lên trên thanh tổng tiền, ẩn khi form đặt xe đang hiện).
 
 ### 5.5 Thẻ xe (BikeCard)
 - Ảnh vuông 1:1, `object-fit: cover`, bo góc trên.
@@ -93,6 +93,15 @@ Lớp phủ đen 50%, hộp trắng bo 16px, tối đa 480px. Đóng bằng nút
 - **Đang tải**: khung xương (skeleton) xám nhấp nháy thay cho thẻ xe.
 - **Trống**: icon + "Không tìm thấy xe phù hợp" + nút "Xoá bộ lọc".
 - **Lỗi kết nối**: "Không tải được dữ liệu, vui lòng thử lại" + nút "Thử lại".
+
+### 5.12 Chatbot "Trợ lý Xe Dạo Sài Gòn"
+- **Khung chat**: desktop 360×520px ở góc phải dưới (đè lên chỗ cụm nút nổi – cụm nút tạm ẩn khi khung mở); mobile gần toàn màn hình (cách mép 8px), khoá cuộn trang phía sau. Thẻ trắng bo 16px, bóng đậm.
+- **Đầu khung**: nền `--secondary`, chữ trắng: logo tròn + "Trợ lý Xe Dạo Sài Gòn" + dòng phụ "Trả lời tự động · tư vấn cơ bản" + nút × (cũng đóng bằng phím Esc).
+- **Vùng tin nhắn**: nền `--bg-soft`. Tin của bot: bong bóng trắng viền `--border`, bên trái; tin của khách: bong bóng `--primary` chữ trắng, bên phải. Link trong tin màu `--primary`, gạch chân. Danh sách xe: mỗi dòng "Tên xe (link) – **giá**/ngày", ngăn bằng gạch đứt.
+- **Đang trả lời…**: bong bóng bot có 3 chấm nhấp nháy (~0,6 giây), nút gửi bị khoá.
+- **Gợi ý nhanh**: hàng chip viên thuốc viền cam, cuộn ngang: Bảng giá · Không có bằng lái · Giao xe sân bay · Cách đặt xe · Thanh toán · Đổi ngày / huỷ đơn.
+- **Ô nhập**: viên thuốc cao 44px + nút gửi tròn cam 44px. Mobile cỡ chữ 16px (tránh iOS tự phóng to).
+- Lời chào mặc định ghi rõ là trợ lý tự động, trả lời theo từ khoá, kèm hotline.
 
 ### 5.11 Modal thanh toán (MÔ PHỎNG)
 Nguyên tắc chung: **không dùng logo, màu nhận diện hay bố cục giống trang MoMo / ZaloPay / ngân hàng thật** – chỉ ghi tên ví + icon chung (🏦 📱 💳) và màu của DESIGN.
